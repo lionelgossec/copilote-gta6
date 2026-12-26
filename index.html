@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Compagnon de jeu GTA 6 : missions, choses à ne pas rater, 100 % et astuces.">
+<meta name="theme-color" content="#006d7a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Copilote">
+<title>Copilote GTA 6</title>
+<style>
+@font-face{font-family:Righteous;font-weight:400;font-display:swap;src:url(fonts/righteous-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+[hidden]{display:none!important}body{margin:0}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2027);--ink:light-dark(#10303a,#eaf6f5);--soft:light-dark(#4a6570,#a5c0c4);--line:light-dark(#cfdfe1,#24454e);--sea:light-dark(#006d7a,#0d5560);--field:light-dark(#ffe9e2,#143640);--coral:light-dark(#c9303f,#ff8583);--btn:light-dark(#c9303f,#ff8583);--btnink:light-dark(#fff,#2a0a0e);--sun:#ffd54a;
+--sky1:light-dark(#35b9c6,#0c2b45);--sky2:light-dark(#fff0c9,#a8485f);--orb:light-dark(#fff6d6,#ffd9a8);--wat1:light-dark(#0b98a6,#0f4c5e);--wat2:light-dark(#04707f,#08323f);--far:light-dark(#8fd3d2,#3c3f5e);--wall:light-dark(#ffb9a8,#8f5061);--wall2:light-dark(#f08d86,#6b3b50);--trim:light-dark(#fff8ec,#ffd9a8);--glass:light-dark(#1b8a97,#ffd76b);--palm:light-dark(#0c5a4f,#06262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:400;font-family:Righteous,Figtree,sans-serif;line-height:1.1;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px}ul{padding:0;list-style:none}
+a{color:var(--coral)}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:flex-end}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%}
+.next{background:var(--bg);border-radius:20px;padding:22px;max-width:470px;display:grid;gap:12px}
+.next h1{font-size:16px;color:var(--soft)}.next h2{font-size:clamp(32px,5vw,44px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sea);padding-block:6px!important}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;color:#fff;border:0;padding:8px 14px}
+nav button[aria-current=true]{background:var(--sun);color:#10303a}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:520px}}
+.sec{display:grid;gap:18px;align-content:start}.stackv{display:grid;gap:40px}
+.soft{color:var(--soft)}.sm{font-size:14px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.it>div{flex:1}
+.ck{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;color:transparent}
+.ck[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.it.ok b{text-decoration:line-through;text-decoration-thickness:1px}
+.it.cur{background:var(--field);border-radius:14px;padding-inline:12px;border-color:transparent}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coral)}
+details{border-top:2px solid var(--line)}summary{padding:14px 0;cursor:pointer;min-height:44px}
+summary h3{display:inline}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sea);border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.ct{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.ct .row{flex-wrap:nowrap}.ct input{width:104px;text-align:center}.ct .row button{padding:0;width:44px;flex:none;font-size:20px}
+.full .bar i{background:var(--coral)}
+.big{font:400 56px/1 Righteous,sans-serif}
+.field{background:var(--field)}
+kbd{font:600 14px/1 Figtree,sans-serif;border:2px solid var(--line);border-radius:7px;padding:3px 7px;white-space:nowrap;display:inline-block;background:var(--bg)}
+.code{font-size:20px;letter-spacing:3px;font-weight:700;overflow-wrap:anywhere}
+.msg{padding:14px 16px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
+.msg.u{background:var(--sea);color:#fff;justify-self:end}.msg.a{background:var(--field)}
+.msg a{display:block;margin-top:6px;font-size:14px}
+#log{display:grid;gap:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#10303a;color:#fff;border-radius:26px;padding:6px 8px 6px 20px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+#toast button{border-color:#5b8590}
+</style>
+</head>
+<body>
+<header class="hero band">
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--wat1)"/><stop offset="1" stop-color="var(--wat2)"/></linearGradient><clipPath id="fc"><path d="M838 372c30-36 92-40 128-10 12 10 26 12 40 10-20 30-62 44-104 40-38-3-62-16-64-40z"/></clipPath></defs>
+<path fill="url(#s)" d="M0 0h1200v380H0z"/><circle cx="640" cy="215" r="78" fill="var(--orb)"/>
+<path fill="var(--far)" d="M0 330v-40h60v-46h54v30h48v-70h40v84h70v-32h52v40h66v-60h36v60h70v-26h60v36h90v-44h44v44h90v24z"/>
+<path fill="url(#w)" d="M0 328h1200v192H0z"/>
+<path fill="var(--orb)" opacity=".55" d="M560 342h160v5H560zm24 18h112v5H584zm-40 20h150v5H544zm56 22h84v5h-84z"/>
+<!-- hotel -->
+<g><path fill="var(--wall2)" d="M1090 130h110v260h-110z"/><path fill="var(--wall)" d="M900 176h64v-46h26V84h26V44h28v40h26v46h26v260H900z"/><path fill="var(--wall2)" d="M1030 44h14v40h26v46h26v260h-34V96z"/>
+<path fill="var(--trim)" d="M892 170h80v10h-80zM958 124h144v9H958zM984 78h92v8h-92zM1086 124h114v9h-114zM900 252h196v7H900zM900 322h196v7H900z"/>
+<path fill="var(--glass)" d="M914 196h40v36h-40zM914 270h40v36h-40zM976 150h22v82h-22zM1008 100h16v132h-16zM976 270h50v36h-50zM1112 152h30v40h-30zM1156 152h30v40h-30zM1112 218h30v40h-30zM1156 218h30v40h-30zM1112 284h30v40h-30zM1156 284h30v40h-30z"/></g>
+<path fill="var(--trim)" d="M760 392c120-24 300-22 440-14v142H700c0-60 20-116 60-128z"/><path fill="var(--sky2)" opacity=".7" d="M760 392c-40 12-60 68-60 128h70c0-60 40-104 150-124-60-6-120-10-160-4z"/>
+<!-- palm -->
+<path fill="none" stroke="var(--palm)" stroke-width="15" d="M1130 470c-8-120-22-210-64-300"/><g fill="var(--palm)"><path d="M1066 172c-50-52-120-46-150 4 50-26 100-22 150-4z"/><path d="M1066 172c-64-14-118 22-122 84 34-46 72-70 122-84z"/><path d="M1066 172c4-66 60-100 118-78-48 6-88 34-118 78z"/><path d="M1066 172c60-24 116 6 128 66-36-42-76-62-128-66z"/><path d="M1066 172c-34-52-20-110 24-140-8 48-10 92-24 140z"/><path d="M1066 172c34 30 40 80 14 124-2-48-4-84-14-124z"/></g>
+<!-- flamingo -->
+<ellipse cx="905" cy="492" rx="74" ry="8" fill="var(--wat2)" opacity=".25"/>
+<g fill="none" stroke="#d8436f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M896 404v86M922 402l22 34-30 22"/></g>
+<path fill="#ff7fa6" d="M838 372c30-36 92-40 128-10 12 10 26 12 40 10-20 30-62 44-104 40-38-3-62-16-64-40z"/><path clip-path="url(#fc)" fill="#e2527f" d="M850 392c50 14 110 4 160-24v60H840z"/>
+<path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 376c-46-26 6-66-8-106-10-26-42-22-46 4"/><path fill="#ff7fa6" d="M786 262c10-20 40-18 42 2 0 16-28 22-42 14z"/><path fill="#fff3dc" d="M788 264l-16 14 6 12 14-12z"/><path fill="#10303a" d="M772 278c-4 10-2 18 6 22 2-8 4-14 6-18z"/><circle cx="803" cy="264" r="3.4" fill="#10303a"/>
+</svg>
+<div class="in"><div class="next" id="next"></div></div></header>
+<div class="band field" id="inst" hidden style="padding-block:12px"><div class="in row"><p id="instTxt" style="flex:1 1 220px"><b>Installe le Copilote</b> pour l’ouvrir en plein écran, même hors ligne.</p><button class="go" id="instBtn">Installer</button></div></div>
+<nav class="band"><div class="in" id="tabs"></div></nav>
+<main class="band"><div class="in" id="view"></div>
+<div class="in" id="ask" hidden><div class="sec"><h2>Demande à ton copilote</h2><p class="soft" id="askInfo">Ta question s’ouvre dans Claude avec ta mission en cours déjà indiquée. Il faut une connexion internet.</p><div class="row" id="quick"></div><div id="log" aria-live="polite"></div><form id="f" class="sec"><label for="q"><b>Ta question</b></label><textarea id="q" rows="3" placeholder="Ex. : comment semer la police avec 3 étoiles ?"></textarea><div class="row"><button class="go" id="send">Demander à Claude</button></div></form></div></div></main>
+<footer class="band field"><div class="in sec sm"><p id="save">Progression gardée sur cet appareil. Pour changer d’appareil, exporte-la puis importe-la.</p><div class="row"><button id="exp">Exporter</button><button id="impBtn">Importer</button><input type="file" id="imp" accept=".json,application/json" hidden></div><p>Guide de fan non officiel, sans lien avec Rockstar Games. Infos relevées le 26 décembre 2026 ; les points marqués « à confirmer » ne font pas l’unanimité entre les guides.</p><p>Sources : <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/">PC Gamer (missions)</a>, <a href="https://game-checklists.com/gta6/guides/missables/">Game Checklists (ratables)</a>, <a href="https://heistatlas.com/en/database/systems/100-percent/">HeistAtlas</a> et <a href="https://gta6.university/guides/gta-6-100-percent-completion/">GTA6 University (100 %)</a>, <a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">jeuxvideo.com</a>, <a href="https://www.journaldugeek.com/dossier/bloque-dans-gta-6-tous-nos-guides-astuces-et-secrets-reunis-au-meme-endroit">Journal du Geek</a>, <a href="https://www.palais-des-goodies.fr/blog/gta-6/guide-gta-6-astuces.html">Palais des Goodies</a>.</p></div></footer>
+<div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
+<script>{
+const CH=['Just Like Paradise','Paradise Lost','Tits Ass Drug Money','Vice City, Baby','Top of the World, Ma'];
+const RAW=[`Prologue|Lucia rencontre sa conseillère.
+Gone Fishing|Jason et Donnie font de la contrebande.
+Gear Up|Jason achète sa première arme longue. Débloque les armureries.
+Just a Scratch|Fais réparer la Ganado de Jason.
+Lab Fees|Va encaisser un loyer pour Brian.
+Unwanted Attention|Direction Hamlet avec Cal.
+Pipework|Un peu de plomberie chez Mandy.
+Hey Arnold!|Retrouve un courtier avec Brian et Cal.
+Island Dreams|Jason part plonger.
+Feng Shui|Déplace les meubles avec Cal.
+Coming Home|Lucia est de retour.
+Buck Me|Passage à la banque à deux.
+Clean Up After Donnie|Récupère un paquet.
+Down to Earth|Nouvelle contrebande, à deux.
+Clear Skies|Visite chez des bikers avec Donnie.
+Day Release|Une soirée avec Mattia.
+Swamped|Rendez-vous avec les Kingfishers.
+Don Gone|Passage par la caravane de Donnie.
+Recalibration|Un moment avec Cal.
+Tourist Trap|Un travail de récupération. Point de non-retour du chapitre.
+Home Sweet Home|Lucia rentre à la maison.
+Discharge Time|Lucia prend des nouvelles de Jason.`,
+`What's in the Bag?|Arrivée à Port Gellhorn.
+Ambulance Chaser|Débarrasse-toi d’une ambulance.
+Just Moved In|Lucia fait des achats.
+Girl's Trip|Lucia se fait une amie.
+Moses|Lucia obtient un slim jim, l’outil pour ouvrir les voitures.
+Daily Driver|Vole une voiture précise.
+Slam Dunk|Lucia fait équipe avec Dunk.
+Breakfast Run|Des gaufres à deux.
+Coffee Break|On prépare la suite.
+Afternoon Delight|Direction un club de strip-tease.
+Checking Out|On passe à la suite. Point de non-retour du chapitre.`,
+`Welcome to Vice City|Rencontre avec Dre'Quan.
+Dealer's Choice|Jason conclut une vente.
+Meet the Heders|Une sortie à quatre.
+Dubious Provenance|Visite chez un antiquaire.
+Mami Knows Best|Lucia retrouve quelqu’un de sa famille.
+South Leonida Real Estate|Lucia se frotte au gang M7.
+Tyrone|Jason cherche du travail.
+Here, Kitty Kitty|Retrouve Charles.
+Car Services|Lucia vole une autre voiture.
+Top Billing|Soirée concert.
+Boobie Time|Jason joue les chauffeurs.
+First Impressions|Rencontre avec Raul.
+Caught Slipping|Empêche un cambriolage.
+Crosstown Traffic|Filature d’un membre de gang.
+Credit Check|Visite de la base de Raul. Donne le brouilleur de colorant.
+Steal the Zorruso for Randy|Vole une voiture haut de gamme.
+Sinfrontera National Bank|Préparation d’un braquage.
+Security Expert|Rencontre avec Nicole.
+Ride or Die|Donne un coup de main à Dre'Quan.
+Company Property|Une cargaison d’armes.
+The Missing Link|Lucia assiste à un combat de coqs.
+Safe Word|Lucia apprend une nouvelle compétence.
+Cooties|Tournage d’un clip.
+Bricked Up|Un travail pour Boobie.
+Hidden Charges|Derniers préparatifs.
+The Cartel Heist|Le grand braquage. Point de non-retour du chapitre.`,
+`Ocean Beach|On s’installe.
+Another Life|Lucia repense à son passé.
+Company Cars|De nouveaux véhicules.
+Lawyer Up|Rencontre avec un avocat.
+Party Hard|Sécurité d’une célébrité.
+Heavy Lifting|Une livraison.
+Photo/Shoot|Séance photo.
+Making Gainz|Lucia fait connaissance.
+Watch It|Rencontre avec un patron de club.
+Cash Injections|Lucia aide un associé.
+Amateur Hour|Une confrontation tendue.
+Dirty Work|De nouveaux contacts.
+Too Much Baggage|Bagages à l’aéroport.
+Adventures in Babysitting|Sécurité de boîte de nuit.
+Fresh Evidence|Vole des pièces compromettantes.
+Power Play|Jason cherche des renseignements.
+Child's Play|Aide une connaissance.
+Headliners|Concert des Dimez.
+Close Surveillance|Pilotage d’un drone espion.
+Delivery Method|Jason sous couverture.
+Team Building|Lucia fait ses preuves.
+Fully Catered|Vole un véhicule.
+VCIA Takedown|Le coup est lancé.
+Sunset|En quête de réponses.
+Starting From Zero|Fin du chapitre. Sauvegarde avant.`,
+`Bird in the Hand|On emprunte un véhicule.
+Taking Liberties|Un nouveau plan.
+VC Baby|Quelqu’un demande de l’aide.
+Doggie Bag|Chasse à la contrebande.
+Operation Savage Glory|Récupère une cargaison.
+Protective Custody|Travail à deux. Choix important : sauvegarde avant.
+The End of the Road|Le final. Sauvegarde avant.`];
+const M=[];RAW.forEach((r,c)=>r.split('\n').forEach((l,i)=>{const[n,d]=l.split('|');M.push({id:c+1+'-'+(i+1),c:c+1,n:i+1,t:n,d})}));
+const IX=Object.fromEntries(M.map((m,i)=>[m.id,i]));
+// id|dernière mission|a avant / p pendant|titre|quoi faire|gain|? = à confirmer
+const MISS=`ganado|1-4|p|Style rétro gratuit pour la Ganado|Choisis le « Retro Build » pendant la réparation.|Une préparation offerte|
+gonef|1-2|p|Argent caché de Donnie|Fouille sa caravane pendant la mission.|De l’argent liquide|
+cigar|1-7|p|Boîte de cigares Macizo|Fouille la maison de Mandy avant de partir.|Cigares Macizo|
+house|1-11|a|Réparer la maison de Jason|Répare les marches, le toit, la rambarde et le mur avant d’aller chercher Lucia.|Meilleure relation avec Lucia|
+flowers|1-11|a|Fleurs, courses et coiffeur|À faire avant d’aller chercher Lucia.|Meilleure relation avec Lucia|
+medit|1-20|a|Méditer avec Lucia sur le balcon|Le matin, chez Jason, après Down to Earth.|Point de méditation ; les guides divergent sur le trophée|?
+drugs|1-15|p|Vendre la drogue perdue à Donnie|Termine « Find the Lost Drugs » et vends-lui la marchandise avant la fin de la mission.|De l’argent|
+glasses|1-16|p|Lunettes du couple sur le yacht|Récupère-les pendant la soirée.|Lunettes pour Lucia|
+donnie|1-18|p|Revolver et lunettes de Donnie|Ouvre le coffre de sa voiture sans la détruire, puis regarde près de l’évier.|H&L .38 unique|
+shirley|1-20|a|Les deux services de Shirley|Fais « Get Shirley’s Rum » puis « Steal the Scooter ».|Bonus de concentration et sa Penumbra|
+bell|1-20|a|Ring the Bell!|Accepte l’invitation de Cal au Rusty Anchor dès qu’elle apparaît, après Day Release.|Mission annexe et t-shirt Rusty Anchor|
+bank1|1-20|a|Mettre ton argent en épargne|Dépose tout dans « Family Savings » : le liquide, le compte courant et la planque de Jason ne suivent pas.|Tu gardes ton argent|
+stash|1-20|a|Vider la planque sous le plancher|Chez Jason.|L’argent caché de Jason|
+mags1|1-20|a|Magazines chez Jason|Ramasse « Lethal By Design » et « Body Copy ».|2 magazines|
+yard|1-20|a|Vide-grenier de Key Lento|Achète le t-shirt « Gator Howling Moon ».|Tenue|
+neck|1-20|a|Collier de Lucia|Achète-le (475 $), et n’investis plus dans la Ganado : ses améliorations se perdent.|Collier|
+ulti|1-20|a|Moto et kayak de l’édition Ultimate|Profites-en chez Jason, si tu as cette édition.|Véhicules bonus|?
+dance|2-4|p|Danse privée de Vicki|Au Delights, juste après Girl's Trip.|Scène|
+bill|2-7|p|Argent en plus du Dr Bill|Fouille avant de quitter la piste d’atterrissage.|De l’argent|?
+poach|2-11|a|Fusil Island Poacher FF-50|Pendant Manhunt, prends-le sur le corps avant de quitter Hyde Island.|Arme unique|
+pool|2-11|a|Adversaire de billard du Delights|Bats-le avant la fermeture du club.|Compte pour le 100 %|
+motel|2-11|a|Vider le motel Starlet|Récupère tenues et rangement : la planque est perdue ensuite.|Tes affaires|
+wyman|2-11|a|La Dominator de Wyman|Récupère-la avant de partir.|Véhicule|
+mags2|2-11|a|Magazines du chapitre 2|« Help Me Help You Help Me » et « Wizard Wang ».|2 magazines|?
+yago|3-26|a|Race Against Yago|Fais la course dès qu’elle apparaît, et gagne : l’échec bloque le trophée Strangers & Freaks.|Trophée|
+monty|3-21|p|Pistolet 1992 de Monty|Prends-le avant la fin de la mission.|Arme|
+red|3-24|p|Sac rouge dans l’appartement|Fouille avant de sortir.|3 500 $|
+growl|3-26|a|Pfister Growler gratuite|Garage de Del Rio Boulevard. Il faut le mot de passe du PC et le code du garage.|Voiture de sport et garage|
+hali|3-26|a|Rappel de l’antiquaire|Si tu as refusé la statue, prends l’appel facultatif.|Mission|
+cheet|3-26|a|Offres de garage et Cheetah sur Snapmatic|Réponds vite, elles expirent.|Garage et voiture|
+mags3|3-26|a|Magazine « Passion B.C. »|Ramasse-le avant la fin du chapitre.|1 magazine|
+shay|4-4|p|« This is a Free Call From… »|Réponds à l’appel dès qu’il arrive.|Mission de Shayna|
+felipe|4-15|a|Bad Driver!|Fais-la avant Power Play. Épargner Felipe ouvre une suite, l’éliminer rapporte 20 000 $.|Argent ou mission|
+squalo|4-24|a|Bateau Squalo de l’édition Ultimate|Récupère le bateau et la caisse d’armes, si tu as cette édition.|Bateau et armes|
+sunset|4-23|a|Finir tes affaires avant Sunset|Le point de non-retour est la réception du Y Hotel.|Tranquillité|
+choice4|4-24|a|Sauvegarde avant la fin du chapitre 4|Un choix t’attend : fais une sauvegarde à part.|Tu pourras revoir l’autre choix|
+save2m|5-5|a|2 millions $ sur ton épargne BuckMe|Repousse le rendez-vous avec Abe tant que tu ne les as pas.|Une fin en dépend|
+end|5-6|a|Sauvegarde avant le final|Fais une sauvegarde à part.|Tu pourras revoir les autres fins|`.split('\n').map(l=>{const[id,u,k,t,h,g,q]=l.split('|');return{id,u,k,t,h,g,q,c:+u[0]}});
+const G=[['Histoire et crime',[['story','Missions de l’histoire',91],['tasks','Tâches facultatives',100],['gang','Opérations de gangs nettoyées',39],['banks','Braquages de banques',22],['pay','Prêteurs sur salaire',7],['smash','Smash ’N’ Grab',34],['stick','Stick-ups',50],['vault','Chambres fortes',8],['fn','Drogue revendue',100000,'$'],['fj','Bijoux revendus',100000,'$'],['fb','Billets marqués écoulés',250000,'$'],['fv','Véhicules revendus',200000,'$']]],
+['Collections et exploration',[['kent','Séries de Kenton',5],['cards','Séries de cartes',15],['under','Découvertes sous-marines',33],['mags','Magazines, livres et BD',30],['flam','Flamants à cocaïne détruits',100],['waink','Lieux WAiNK scannés',100],['med','Lieux de méditation',15],['play','Playlists uniques',2],['style','Styles découverts',70]]],
+['Activités',[['race','Courses uniques gagnées',30],['rgold','Défis de course en or',10],['shoot','Stand de tir en or',42],['vid','Jeux vidéo joués',4],['pool','Adversaires de billard battus',5],['golf','Mini-golfs joués',2],['hoop','Paniers de basket marqués',90],['drone','Chronos de drone',42],['stunt','Cascades',300],['chal','Défis',70],['bret','Paquets de cibles de Bret',15]]],
+['Découvertes',[['cars','Modèles de véhicules scannés',200],['guns','Armes standard trouvées',50],['anim','Animaux étudiés',100]]]];
+const PAD={ps:{L3:'L3',R3:'R3',L1:'L1',R1:'R1',L2:'L2',R2:'R2',X:'✕',O:'○',C:'□',T:'△',S:'Options'},xb:{L3:'Stick G',R3:'Stick D',L1:'LB',R1:'RB',L2:'LT',R2:'RT',X:'A',O:'B',C:'X',T:'Y',S:'Menu'}};
+const CMD=[['Se déplacer et repérer',[['Mode Concentration','{L3} + {R3}'],['Second saut de parkour','{X} après l’escalade'],['Intimider un passant','{L2} + {R1}']]],
+['Se battre',[['Agripper','{R2} maintenu'],['Plaquage','Sprint + {C}'],['Esquive (rend de l’endurance)','{X} au bon moment'],['Attirer un ennemi en sifflant','{L2} + {O}'],['Changer d’épaule','{L2} + {←}'],['Viser sans la lunette','{L2} + {R3}']]],
+['Conduire',[['Conduite automatique','{↓} maintenu, puis {S} + {O} maintenu'],['Sortir moteur allumé','{T} deux fois'],['Retourner un véhicule','Stick gauche vers lui, puis {O}'],['Clignotants','{←} ou {→}'],['Radio','{←} deux fois, vite']]]];
+const TIPS=[['Sauvegarde à la main','La sauvegarde automatique peut tomber juste après une mort. On ne peut pas rejouer une mission.'],['Couleurs de la Concentration','Rouge : danger. Blanc : interactif. Jaune : butin. Bleu : police.'],['Bâtiments bleu foncé','Sur la carte, eux seuls se visitent.'],['Voyage rapide','Appli RydeMe du téléphone, 100 $ le trajet. Impossible si la police te cherche.'],['Avoir une voiture à toi','On n’en achète pas : vole-la, puis enregistre ses plaques dans un garage. Possible à partir du chapitre 2.'],['Police à 3 étoiles','Mets un masque ou change de tenue pour la semer.'],['Relation Jason et Lucia','Elle baisse avec le temps. Shopping et verres à deux la remontent, et elle compte pour la fin.'],['Profil criminel','Le niveau « irrécupérable » est définitif. Évite les violences gratuites.'],['Priorité aux missions chronométrées','Une icône de sablier annonce une mission qui disparaît.']];
+const BANKS=[['Fleeca, Peacock Bay','À gauche, sous l’entrée du parking couvert','5 000 à 10 000 $'],['Lombank, Peacock Bay','Porte bleue à l’arrière, peu de gardes','5 000 à 20 000 $'],['Fleeca, Tequesta','Ruelle latérale, près d’un restaurant','62 000 à 98 000 $ *'],['Fleeca, aéroport','Ruelle voisine, sur un petit quai','100 000 à 150 000 $ *'],['Fleeca, Downtown','Ruelle derrière la banque','100 000 à 150 000 $'],['Lombank, Downtown','Ruelle près de la grande avenue','135 000 à 205 000 $ *']];
+const SPOTS=[['Entrepôt de South Vice-Dale','À l’est de Hamlet, fourgons bleus à nounours devant. Occupants déjà morts.','Plus de 35 000 $, Type 9, Duke 556, Kalinga .50'],['Camp de caravanes, South Leonida County','Nord-ouest de Vice City. Caravane bleue et blanche, au sous-sol.','PM légendaire, lance-roquettes, grenades'],['Tequesta, près du motel','Hangar encombré de papier toilette.','Lance-grenades, gilet, fusil légendaire, carte rare'],['Grassrivers','Camp de braconniers au sud de Hamlet.','2 armes légendaires'],['Hamlet','Petite pièce, entrée par le toit.','Environ 2 000 $ de marchandise'],['Permit Keys','Épave à la pointe sud de l’île sud-est.','Nipper .38 avec silencieux'],['Leonida Keys','Grande tour près de l’entrepôt de Brian.','Fusil de précision, 2 cartes']];
+const BOOST=[['ali','Attaque des aliens','Santé, endurance et concentration','Événement aléatoire près de Port Gellhorn, puis un rêve quelques nuits plus tard.'],['sat','Satan','Santé','Garage près de Port Gellhorn, entre 23 h et 3 h. Parle aux deux métalleux.'],['lab','Laboratoire de recherche','Santé','Repaire de gang au nord de Watson Bay. Interagis avec la drogue expérimentale.'],['wc','Chasse d’eau géante','Endurance','QR code dans des toilettes des Keys.'],['back','Backrooms','Endurance','Conteneur jaune près du lac Tallaloko.'],['kyle','Fraises mutantes','Endurance','Aide Kyle trois fois, puis accepte la fraise. La refuser fait perdre le bonus.'],['russo','Bunker du président Russo','Concentration','Parle à l’homme près du monument Russo, à Vice City.'],['igu','Défi iguane','Concentration','Tireurs rencontrés au hasard entre Port Gellhorn, Hamlet et Vice City.']];
+const CODES=[['250 000 $','↑→↓←↑←↓→','Finir l’histoire'],['Concentration illimitée','↓↑↑↓↑↓↑↓↑→','Finir l’histoire'],['Gilet pare-balles','↓↑←↑↑↑↑↑↓↓','100 séances de sport'],['Munitions au maximum','↓↑→↓←←↑↑↓←','25 médailles de bronze au tir'],['Munitions infinies','↓↑→↓←←↑↓↓↓','25 médailles d’argent au tir'],['Sans rechargement','↓↑→↓←←↑↓↓↑','25 médailles d’or au tir'],['Force d’impact','↓↑←←→↓↓↑↓','Finir l’histoire'],['Ballons explosifs','↓↑←←→↓↓↑→','20 ennemis touchés par explosion'],['Bouteilles explosives','↓↑←←→↓↓↑←','100 cocktails Molotov'],['Véhicules béliers','↓↑←←→↓←↑↓','25 ennemis éliminés en véhicule'],['Plus d’étoiles','←↓→↓↑→↑','Semer 50 fois 3 étoiles'],['Pression policière en hausse','←↓→↓↑↓↑','Semer 25 fois 3 étoiles'],['Ivresse','↑←→↑↑←→↑←→','2 500 $ d’alcool'],['Changer la météo','↓→↑↓→↑→','Finir l’histoire'],['Avancer l’heure','↓→↑↓→↑↑','10 montres de collection'],['Citadine Boomazoom','←↑→↓←←↑←','5 défis shopping']];
+const TABS=[['now','Maintenant'],['mis','Missions'],['miss','À ne pas rater'],['cent','100 %'],['tips','Astuces'],['ask','Demander']];
+
+const $=s=>document.querySelector(s),blank=()=>({done:{},miss:{},boost:{},cnt:{},pad:'ps',note:''});
+let S=blank(),tab='now',open=new Set(),shown=new Set(),sub='cmd',undo;
+const norm=d=>{const b=blank();for(const k in b)if(d&&d[k]!=null&&typeof d[k]===typeof b[k])b[k]=typeof b[k]==='object'?{...d[k]}:d[k];if(!PAD[b.pad])b.pad='ps';return b};
+try{S=norm(JSON.parse(localStorage.getItem('gta6')||'{}'));tab=localStorage.getItem('gta6tab')||'now'}catch{}
+if(!TABS.some(t=>t[0]===tab))tab='now';
+const nxt=()=>{const i=M.findIndex(m=>!S.done[m.id]);return i<0?M.length:i};
+const nd=()=>M.filter(m=>S.done[m.id]).length;
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+const val=(k,max)=>k==='story'?nd():Math.min(max,Math.max(0,Number(S.cnt[k])||0));
+const key=s=>s.replace(/\{(.+?)\}/g,(_,k)=>`<kbd>${PAD[S.pad][k]||k}</kbd>`);
+const ck=(a,id,on,l)=>`<button class="ck" data-a="${a}" data-id="${id}" aria-pressed="${!!on}" aria-label="${l}">✓</button>`;
+
+function save(){try{localStorage.setItem('gta6',JSON.stringify(S))}catch{}}
+function toast(t,prev){undo=prev;$('#toast span').textContent=t;$('#toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').hidden=true,6000)}
+const snap=()=>JSON.stringify(S);
+
+const missRow=m=>{const n=nxt(),past=n>IX[m.u]&&!S.miss[m.id],mi=M[IX[m.u]];return`<li class="it ${S.miss[m.id]?'ok':''}">${ck('miss',m.id,S.miss[m.id],'Fait : '+m.t)}<div><b>${m.t}</b><p>${m.h}</p><p class="sm soft">${past?'Délai passé':(m.k==='p'?'Pendant ':'Au plus tard avant ')+'« '+mi.t+' »'} · ${m.g}${m.q?' · <span class="tag">à confirmer</span>':''}</p></div></li>`};
+function hero(){const i=nxt(),m=M[i];$('#next').innerHTML=m?`<h1>Copilote GTA 6 · chapitre ${m.c}, mission ${m.n}</h1><h2>${m.t}</h2><p>${m.d}</p><div class="row"><button class="go" data-a="done" data-id="${m.id}">Mission faite</button><button data-a="stuck">Je suis bloqué</button></div>`:`<h1>Copilote GTA 6</h1><h2>Histoire terminée</h2><p>Place au 100 % et aux codes de triche.</p><div class="row"><button class="go" data-a="tab" data-id="cent">Voir le 100 %</button></div>`}
+const V={
+now(){const i=nxt(),c=M[i]?.c||5,l=MISS.filter(m=>m.c===c&&!S.miss[m.id]&&i<=IX[m.u]&&(m.k==='a'||IX[m.u]-i<4)).sort((a,b)=>IX[a.u]-IX[b.u]),t=TIPS[i%TIPS.length];
+return`<div class="two"><section class="sec"><h2>Avant de continuer</h2>${l.length?`<p class="soft">${l.length} chose${l.length>1?'s':''} à ne pas perdre dans ce chapitre, la plus urgente en premier.</p><ul>${l.slice(0,5).map(missRow).join('')}</ul>${l.length>5?`<div><button data-a="tab" data-id="miss">Voir les ${l.length-5} autres</button></div>`:''}`:'<p>Rien d’urgent : tu peux avancer tranquille.</p>'}</section>
+<section class="sec"><h2>Ton avancement</h2>${CH.map((_,k)=>{const a=M.filter(m=>m.c===k+1),d=a.filter(m=>S.done[m.id]).length;return`<div><div class="row" style="justify-content:space-between"><b>Chapitre ${k+1}</b><span>${d} / ${a.length}</span></div><div class="bar"><i style="width:${d/a.length*100}%"></i></div></div>`}).join('')}
+${i?'':'<div><button data-a="tab" data-id="mis">J’ai déjà commencé : choisir ma mission</button></div>'}
+<label for="note"><b>Où j’en étais</b></label><textarea id="note" rows="3" placeholder="Ex. : voiture garée à Hamlet, 12 000 $ à déposer"></textarea>
+<div><b>${t[0]}</b><p>${t[1]}</p></div></section></div>`},
+mis(){const i=nxt(),cc=M[i]?.c||5;return`<div class="sec"><h2>Missions de l’histoire</h2><p class="soft">Touche « J’en suis ici » pour cocher tout ce qui précède. Les chapitres suivants restent masqués.</p>${CH.map((t,k)=>{const c=k+1,a=M.filter(m=>m.c===c),d=a.filter(m=>S.done[m.id]).length,hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}${hid?'':' · '+t}</h3> <span class="soft">${d} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher les ${a.length} missions (spoilers)</button></div>`:`<ul>${a.map(m=>`<li class="it ${S.done[m.id]?'ok':''} ${M[i]===m?'cur':''}">${ck('done',m.id,S.done[m.id],'Faite : '+m.t)}<div><b>${m.n}. ${m.t}</b><p class="soft">${m.d}</p>${M[i]===m?'<span class="tag">Tu es ici</span>':`<button class="sm" data-a="here" data-id="${m.id}" style="margin-top:6px">J’en suis ici</button>`}</div></li>`).join('')}</ul>`}</details>`}).join('')}</div>`},
+miss(){const cc=M[nxt()]?.c||5;return`<div class="sec"><h2>Ce qui se perd si tu avances</h2><p class="soft">Garde une sauvegarde manuelle à part avant chaque fin de chapitre : on ne peut pas revenir en arrière autrement.</p>${CH.map((_,k)=>{const c=k+1,a=MISS.filter(m=>m.c===c).sort((x,y)=>IX[x.u]-IX[y.u]),hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}</h3> <span class="soft">${a.filter(m=>S.miss[m.id]).length} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher (spoilers)</button></div>`:`<ul class="cols">${a.map(missRow).join('')}</ul>`}</details>`}).join('')}<p><a href="https://game-checklists.com/gta6/guides/missables/">Liste complète avec les codes de garage (en anglais)</a></p></div>`},
+cent(){const all=G.flatMap(g=>g[1]),r=all.map(x=>val(x[0],x[2])/x[2]),p=Math.floor(r.reduce((a,b)=>a+b,0)/r.length*100);return`<div class="stackv"><section class="sec"><h2>Objectif 100 %</h2><div class="row"><span class="big">${p} %</span><p style="flex:1 1 240px">${r.filter(x=>x>=1).length} exigences sur ${all.length} terminées. C’est une moyenne : le jeu peut compter autrement. Tout reste faisable après l’histoire.</p></div><p><a href="https://www.journaldugeek.com/2026/11/27/gta-6-assurez-vous-davoir-tout-fait-grace-a-cette-carte-interactive/">Carte interactive gratuite pour trouver les objets</a></p></section>${G.map(([t,a])=>`<section class="sec"><h3>${t}</h3><div class="cols">${a.map(([k,n,max,u])=>{const v=val(k,max);return`<div class="ct ${v>=max?'full':''}"><label for="c-${k}"><b>${n}</b> <span class="soft">sur ${fmt(max)}${u?' $':''}</span></label>${k==='story'?`<span>${v} · suit tes missions cochées</span>`:`<div class="row"><button data-a="dec" data-id="${k}" aria-label="Moins, ${n}">−</button><input type="number" inputmode="numeric" min="0" max="${max}" id="c-${k}" data-k="${k}" value="${v}"><button data-a="inc" data-id="${k}" aria-label="Plus, ${n}">+</button></div>`}<div class="bar"><i style="width:${v/max*100}%"></i></div></div>`}).join('')}</div></section>`).join('')}</div>`},
+tips(){const L=[['cmd','Commandes'],['base','Bases'],['cash','Argent et armes'],['boost','Bonus permanents'],['code','Codes de triche']];return`<div class="sec"><div class="row">${L.map(([k,t])=>`<button data-a="sub" data-id="${k}" class="${sub===k?'go':''}" aria-pressed="${sub===k}">${t}</button>`).join('')}</div>${{
+cmd:()=>`<div class="row"><h2 style="flex:1 1 200px">Commandes utiles</h2><button data-a="pad">${S.pad==='ps'?'PS5':'Xbox'} · changer</button></div><div class="cols">${CMD.map(([t,a])=>`<section style="padding-bottom:20px"><h3 style="padding-block:10px">${t}</h3><ul>${a.map(([n,k])=>`<li class="it"><div><b>${n}</b><p style="margin-top:6px">${key(k)}</p></div></li>`).join('')}</ul></section>`).join('')}</div>`,
+base:()=>`<h2>À savoir dès le début</h2><ul class="cols">${TIPS.map(([t,d])=>`<li class="it"><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul><p><a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">Les 50 astuces de jeuxvideo.com</a></p>`,
+cash:()=>`<h2>7 lieux sans ennemis</h2><ul class="cols">${SPOTS.map(([t,d,g])=>`<li class="it"><div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul><h2 style="padding-top:20px">6 banques sans alarme</h2><p class="soft">Passe par la porte dérobée avec le Snap Gun. Le brouilleur de colorant, obtenu dans Credit Check au chapitre 3, protège les billets.</p><ul class="cols">${BANKS.map(([t,d,g])=>`<li class="it"><div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul><p class="sm soft">* Montant avec la chambre forte, accessible à la fin du chapitre 4. Les sommes varient selon les parties.</p>`,
+boost:()=>`<h2>8 bonus à vie</h2><p class="soft">Ces missions cachées augmentent tes jauges pour toujours. Coche celles que tu as.</p><ul class="cols">${BOOST.map(([k,t,g,d])=>`<li class="it ${S.boost[k]?'ok':''}">${ck('boost',k,S.boost[k],'Obtenu : '+t)}<div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul>`,
+code:()=>`<h2>Codes de triche</h2><p><b>Ils ne marchent qu’après les 91 missions.</b> Un code coupe les trophées et les sauvegardes pour toute la session : sauvegarde avant, puis recharge ta partie.</p><p>Sors le téléphone, ${key('maintiens {L1} et appuie sur {R1}')}, puis tape la suite à la croix.</p><ul class="cols">${CODES.map(([t,c,d])=>`<li class="it"><div><b>${t}</b><p class="code">${c}</p><p class="sm soft">À débloquer : ${d}</p></div></li>`).join('')}</ul><p><a href="https://www.palais-des-goodies.fr/blog/gta-6/gta-6-codes-de-triche-liste-complete-61-codes.html">Les 61 codes, dont ceux encore à confirmer</a></p>`}[sub]()}</div>`}};
+function draw(){hero();$('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-id="${k}" aria-current="${k===tab}">${t}</button>`).join('');$('#ask').hidden=tab!=='ask';$('#view').hidden=tab==='ask';if(tab!=='ask'){const f=document.activeElement,fid=f?.dataset?.id,fa=f?.dataset?.a;$('#view').innerHTML=V[tab]();const n=$('#note');if(n)n.value=S.note;if(fid&&!f.isConnected)document.querySelector(`#view [data-a="${fa}"][data-id="${fid}"]`)?.focus({preventScroll:true})}}
+function go(t){tab=t;try{localStorage.setItem('gta6tab',t)}catch{}draw();const y=$('nav').offsetTop;if(scrollY>y||t!=='now')scrollTo({top:$('.hero').offsetHeight})}
+const step=m=>m>=100000?10000:1;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,p=snap();
+if(a==='tab')return go(id);
+if(a==='sub'){sub=id;return draw()}
+if(a==='show'){shown.add(+id);open.add(+id);return draw()}
+if(a==='stuck'){go('ask');ask('Je suis bloqué sur ma mission en cours. Donne-moi un pas-à-pas court.');return}
+if(a==='done'){S.done[id]=S.done[id]?0:1;if(S.done[id])toast('Mission cochée',p)}
+if(a==='here'){M.forEach((m,i)=>S.done[m.id]=i<IX[id]?1:0);open.clear();toast('Position mise à jour',p)}
+if(a==='miss')S.miss[id]=S.miss[id]?0:1;
+if(a==='boost')S.boost[id]=S.boost[id]?0:1;
+if(a==='pad')S.pad=S.pad==='ps'?'xb':'ps';
+if(a==='inc'||a==='dec'){const m=G.flatMap(g=>g[1]).find(x=>x[0]===id)[2];S.cnt[id]=Math.min(m,Math.max(0,val(id,m)+(a==='inc'?1:-1)*step(m)))}
+save();draw()});
+$('#toast button').onclick=()=>{S=norm(JSON.parse(undo));$('#toast').hidden=true;save();draw()};
+document.addEventListener('toggle',e=>{const c=+e.target.dataset?.c;if(!c||!e.target.isConnected)return;if(e.target.open){open.add(c);open.delete(-c)}else{open.delete(c);open.add(-c)}},true);
+document.addEventListener('input',e=>{if(e.target.id==='note'){S.note=e.target.value;save()}});
+document.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k){const m=G.flatMap(g=>g[1]).find(x=>x[0]===k)[2];S.cnt[k]=Math.min(m,Math.max(0,Math.floor(Number(e.target.value)||0)));save();draw()}});
+
+// Copilote : prépare la question et l'ouvre dans Claude
+const QK=['J’ai 30 minutes, je fais quoi ?','Comment gagner de l’argent maintenant ?','Qu’est-ce que je risque de rater ?'];
+$('#quick').innerHTML=QK.map((q,i)=>`<button type="button" data-q="${i}">${q}</button>`).join('');
+$('#quick').onclick=e=>{const i=e.target.dataset.q;if(i!=null)ask(QK[i])};
+const ctx=()=>{const i=nxt(),m=M[i],left=m?MISS.filter(x=>x.c===m.c&&!S.miss[x.id]&&i<=IX[x.u]).slice(0,8).map(x=>x.t):[];return`Tu es mon copilote sur GTA 6. Cherche sur le web, réponds en français, l’action d’abord puis des étapes courtes, sans spoiler la suite. Console : ${S.pad==='ps'?'PS5':'Xbox'}. ${m?`Chapitre ${m.c}, mission en cours « ${m.t} »`:'Histoire terminée, je vise le 100 %'}. Pas encore fait : ${left.join(' ; ')||'rien d’urgent'}.${S.note?' Ma note : '+S.note.slice(0,400):''}`};
+function ask(q){const d=document.createElement('div');d.className='msg a';d.textContent=q;const a=document.createElement('a');a.href='https://claude.ai/new?q='+encodeURIComponent(ctx()+'\n\nMa question : '+q);a.target='_blank';a.rel='noopener';a.textContent=navigator.onLine?'Ouvrir la question dans Claude':'Hors ligne : ouvre ce lien une fois connecté';d.append(a);$('#log').prepend(d);if(navigator.onLine)a.click()}
+$('#f').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').value='';ask(q)};
+draw();
+navigator.storage?.persist?.().catch(()=>{});
+// Installation
+let ev=null;const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!alone&&ios){$('#inst').hidden=false;$('#instBtn').hidden=true;$('#instTxt').textContent='Pour installer : dans Safari, touche Partager, puis « Sur l’écran d’accueil ».'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#inst').hidden=false});
+addEventListener('appinstalled',()=>$('#inst').hidden=true);
+$('#instBtn').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('#inst').hidden=true};
+// Sauvegarde et transfert
+$('#exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='copilote-gta6-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+$('#impBtn').onclick=()=>$('#imp').click();
+$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.done!=='object')throw 0;const p=snap();S=norm(d);save();draw();toast('Progression restaurée',p)}catch{$('#save').textContent='Ce fichier n’est pas une sauvegarde du Copilote. Choisis un fichier créé avec « Exporter ».'}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+
+</body>
+</html>
