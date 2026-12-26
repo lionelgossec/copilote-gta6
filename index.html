@@ -16,11 +16,11 @@
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
 [hidden]{display:none!important}body{margin:0}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2027);--ink:light-dark(#10303a,#eaf6f5);--soft:light-dark(#4a6570,#a5c0c4);--line:light-dark(#cfdfe1,#24454e);--sea:light-dark(#006d7a,#0d5560);--field:light-dark(#ffe9e2,#143640);--coral:light-dark(#c9303f,#ff8583);--btn:light-dark(#c9303f,#ff8583);--btnink:light-dark(#fff,#2a0a0e);--sun:#ffd54a;
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2027);--ink:light-dark(#10303a,#eaf6f5);--soft:light-dark(#4a6570,#a5c0c4);--line:light-dark(#cfdfe1,#24454e);--edge:light-dark(#6b8790,#7d9ba1);--fill:light-dark(#006d7a,#63cdd3);--sea:light-dark(#006d7a,#0d5560);--field:light-dark(#ffe9e2,#143640);--coral:light-dark(#c9303f,#ff8583);--btn:light-dark(#c9303f,#ff8583);--btnink:light-dark(#fff,#2a0a0e);--sun:#ffd54a;
 --sky1:light-dark(#35b9c6,#0c2b45);--sky2:light-dark(#fff0c9,#a8485f);--orb:light-dark(#fff6d6,#ffd9a8);--wat1:light-dark(#0b98a6,#0f4c5e);--wat2:light-dark(#04707f,#08323f);--far:light-dark(#8fd3d2,#3c3f5e);--wall:light-dark(#ffb9a8,#8f5061);--wall2:light-dark(#f08d86,#6b3b50);--trim:light-dark(#fff8ec,#ffd9a8);--glass:light-dark(#1b8a97,#ffd76b);--palm:light-dark(#0c5a4f,#06262b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;scrollbar-color:var(--edge) transparent;accent-color:var(--fill);caret-color:var(--coral)}::selection{background:var(--sun);color:#10303a}a{text-underline-offset:3px}input[type=number]{font-variant-numeric:tabular-nums}svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:400;font-family:Righteous,Figtree,sans-serif;line-height:1.1;text-wrap:balance}
 h2{font-size:28px}h3{font-size:20px}ul{padding:0;list-style:none}
@@ -28,10 +28,10 @@ a{color:var(--coral)}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1160px;margin-inline:auto}
 button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;cursor:pointer}
+button{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--edge);background:none;font-weight:600;cursor:pointer}button:hover{background:var(--field)}button.go:hover{filter:brightness(1.08);background:var(--btn)}button:active{transform:translateY(1px)}
 button.go{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--bg)}
 .hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:flex-end}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .in{position:relative;width:100%}
@@ -42,27 +42,44 @@ dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--in
 .dh{background:var(--sea);color:#fff;padding:22px}.db{padding:20px 22px;display:grid;gap:20px}.db h3{padding-bottom:8px}.db .it:last-child{padding-bottom:0}
 .df{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px))}
 .pl{counter-reset:p}.pl .it::before{counter-increment:p;content:counter(p);flex:none;width:36px;height:36px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-weight:700}.pl .cur::before{background:var(--btn);color:var(--btnink)}
-.next h1{font-size:16px;color:var(--soft)}.next h2{font-size:clamp(32px,5vw,44px)}
+.next h1{font-size:clamp(32px,5vw,44px)}.next .ctx{color:var(--soft);margin-top:-4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sea);padding-block:6px!important}
-nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:none;color:#fff;border:0;padding:8px 14px}
+nav .in{display:flex;gap:4px}
+nav button{flex:none;color:#fff;border:0;padding:8px 14px;display:flex;gap:8px;align-items:center}nav button:hover{background:#ffffff22}nav svg{width:22px;height:22px}
 nav button[aria-current=true]{background:var(--sun);color:#10303a}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:236px;background:var(--trim)}.hero>svg{height:250px}.next{max-width:none}.next::after{right:auto;left:62%;top:-22px;border-color:transparent transparent var(--bg)}}
+.hd{display:flex;gap:14px;align-items:center;padding-bottom:20px}.hd svg{flex:none;width:72px;height:72px;border-radius:50%;background:light-dark(#bfe9ea,#0f4c5e)}.hd h1{font-size:32px}
+.seg{display:flex;border:2px solid var(--edge);border-radius:24px;overflow:hidden;margin-bottom:28px;max-width:520px}.seg button{flex:1 1 auto;border:0;border-radius:0;padding:8px 6px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+summary{list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}summary>:first-child{flex:1}summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.2,.8,.2,1)}details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.it>details{flex:1;border:0}.it>details>summary{padding:0}.it>details .sm{display:block}.dd{display:grid;gap:6px;padding-top:6px}.dd .glo{background:var(--field);border-radius:12px;padding:8px 12px;font-size:14px}
+.save{background:var(--sun);color:#10303a;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600}.save svg{flex:none;width:28px;height:28px}
+.ln{border-top:2px solid var(--line)}.ln>summary{padding:16px 0}.ln>summary b{font-size:18px}.ln .it:first-child{border-top:0}.ln>ul{padding-bottom:10px}.ln h3{font:700 15px/1.4 Figtree,sans-serif;padding:10px 0 0!important}
+.x{position:absolute;right:12px;top:12px;width:44px;padding:0;border:0;color:#fff;display:grid;place-items:center}.x:hover{background:#ffffff22}.x svg{width:24px;height:24px}
+.dh .lnk{border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:400;min-height:44px}.dh .lnk:hover{background:none}
+.dh{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}.dh .fl{width:84px;height:84px;border-radius:50%;background:#ffffff26}.dh h2{padding-right:44px;font-size:26px}
+.fe{position:absolute;top:-30px;width:12px;height:26px;border-radius:100% 0 100% 0;background:#ff9dba;opacity:0}
+@media(prefers-reduced-motion:no-preference){.party .fl{animation:hop .9s cubic-bezier(.16,1,.3,1)}.party .fe{animation:fall 1.7s cubic-bezier(.3,.6,.5,1) both}
+@keyframes hop{0%{transform:translateY(26px) rotate(-14deg)}45%{transform:translateY(-10px) rotate(9deg)}100%{transform:none}}@keyframes fall{0%{opacity:0;transform:rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(24px,240px) rotate(300deg)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:236px;background:var(--trim)}.hero>svg{height:250px}.next{max-width:none}.next::after{right:auto;left:62%;top:-22px;border-color:transparent transparent var(--bg)}
+.hero.on{padding-top:134px}.hero.on>svg{height:148px}.hero.on .next::after{left:66%}
+nav{position:fixed;inset:auto 0 0;top:auto;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}nav .in{justify-content:space-around}nav button{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:4px;border-radius:16px;justify-content:center;min-height:52px}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}}
+@media(min-width:761px){.hero.on{min-height:370px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:#0a2027}}:root[data-theme=dark] .hero{background:#0a2027}
 .sec{display:grid;gap:18px;align-content:start}.stackv{display:grid;gap:40px}
 .soft{color:var(--soft)}.sm{font-size:14px}
 .it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .it>div{flex:1}
 .ck{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;color:transparent}
-.ck[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
-.it.ok b{text-decoration:line-through;text-decoration-thickness:1px}
+.ck svg{width:20px;height:20px;display:block;margin:auto}.ck[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--bg)}
+.it.ok b,.it.ok summary b{text-decoration:line-through;text-decoration-thickness:1px}
 .it.cur{background:var(--field);border-radius:14px;padding-inline:12px;border-color:transparent}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coral)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--coral)}
 details{border-top:2px solid var(--line)}summary{padding:14px 0;cursor:pointer;min-height:44px}
 summary h3{display:inline}
-.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sea);border-radius:6px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--fill);border-radius:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
 .ct{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .ct .row{flex-wrap:nowrap}.ct input{width:104px;text-align:center}.ct .row button{padding:0;width:44px;flex:none;font-size:20px}
@@ -77,10 +94,18 @@ kbd{font:600 14px/1 Figtree,sans-serif;border:2px solid var(--line);border-radiu
 .msg a{display:block;margin-top:6px;font-size:14px}
 #log{display:grid;gap:12px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#10303a;color:#fff;border-radius:26px;padding:6px 8px 6px 20px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9}
-#toast button{border-color:#5b8590}
+dialog #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}#toast button{border-color:#5b8590}#toast button:hover{background:#ffffff22}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fl" viewBox="752 232 116 116"><path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 376c-46-26 6-66-8-106-10-26-42-22-46 4"/><path fill="#ff7fa6" d="M786 262c10-20 40-18 42 2 0 16-28 22-42 14z"/><path fill="#fff3dc" d="M788 264l-16 14 6 12 14-12z"/><path fill="#10303a" d="M772 278c-4 10-2 18 6 22 2-8 4-14 6-18z"/><circle cx="803" cy="264" r="3.4" fill="#10303a"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-now" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 4v5h7V4M8 20v-6h8v6"/></symbol></defs></svg>
 <header class="hero band">
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--wat1)"/><stop offset="1" stop-color="var(--wat2)"/></linearGradient><clipPath id="fc"><path d="M838 372c30-36 92-40 128-10 12 10 26 12 40 10-20 30-62 44-104 40-38-3-62-16-64-40z"/></clipPath></defs>
@@ -103,11 +128,11 @@ kbd{font:600 14px/1 Figtree,sans-serif;border:2px solid var(--line);border-radiu
 </svg>
 <div class="in"><div class="next" id="next"></div></div></header>
 <div class="band field" id="inst" hidden style="padding-block:12px"><div class="in row"><p id="instTxt" style="flex:1 1 220px"><b>Installe le Copilote</b> pour l’ouvrir en plein écran, même hors ligne.</p><button class="go" id="instBtn">Installer</button></div></div>
-<nav class="band"><div class="in" id="tabs"></div></nav>
-<main class="band"><div class="in" id="ask" style="padding-bottom:44px" hidden><div class="sec"><h2>Demande à ton copilote</h2><p class="soft" id="askInfo">Ta question s’ouvre dans Claude avec ta mission en cours déjà indiquée. Il faut une connexion internet.</p><div class="row" id="quick"></div><div id="log" aria-live="polite"></div><form id="f" class="sec"><label for="q"><b>Ta question</b></label><textarea id="q" rows="3" placeholder="Ex. : comment semer la police avec 3 étoiles ?"></textarea><div class="row"><button class="go" id="send">Demander à Claude</button></div></form></div></div><div class="in" id="view"></div>
+<nav class="band" aria-label="Rubriques"><div class="in" id="tabs"></div></nav>
+<main class="band"><div class="in" id="head"></div><div class="in" id="ask" style="padding-bottom:44px" hidden><div class="sec"><h2>Demande à ton copilote</h2><p class="soft" id="askInfo">Ta question s’ouvre dans Claude avec ta mission en cours déjà indiquée. Il faut une connexion internet.</p><div class="row" id="quick"></div><div id="log" aria-live="polite"></div><form id="f" class="sec"><label for="q"><b>Ta question</b></label><textarea id="q" rows="3" placeholder="Ex. : comment semer la police avec 3 étoiles ?"></textarea><div class="row"><button class="go" id="send">Demander à Claude</button></div></form></div></div><div class="in" id="view"></div>
 </main>
 <footer class="band field"><div class="in sec sm"><p id="save">Progression gardée sur cet appareil. Pour changer d’appareil, exporte-la puis importe-la.</p><div class="row"><button id="exp">Exporter</button><button id="impBtn">Importer</button><input type="file" id="imp" accept=".json,application/json" hidden></div><p>Guide de fan non officiel, sans lien avec Rockstar Games. Infos relevées le 26 décembre 2026 ; les points marqués « à confirmer » ne font pas l’unanimité entre les guides.</p><p>Sources : <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/">PC Gamer (missions)</a>, <a href="https://game-checklists.com/gta6/guides/missables/">Game Checklists (ratables)</a>, <a href="https://heistatlas.com/en/database/systems/100-percent/">HeistAtlas</a> et <a href="https://gta6.university/guides/gta-6-100-percent-completion/">GTA6 University (100 %)</a>, <a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">jeuxvideo.com</a>, <a href="https://www.journaldugeek.com/dossier/bloque-dans-gta-6-tous-nos-guides-astuces-et-secrets-reunis-au-meme-endroit">Journal du Geek</a>, <a href="https://www.palais-des-goodies.fr/blog/gta-6/guide-gta-6-astuces.html">Palais des Goodies</a>, <a href="https://www.keengamer.com/articles/guides/gta-6-all-easter-eggs-secrets-and-locations/">KeenGamer (secrets)</a>, <a href="https://retrogems.fr/en/gta-6-rarest-cars-locations-guide/">RetroGems</a> et <a href="https://lootmapped.com/gta-6/cars/free-cars/">LootMapped (voitures)</a>, <a href="https://gta6fg.com/best-things-to-do/">GTA6FG (activités)</a>.</p></div></footer>
-<dialog id="brief" aria-labelledby="bt"></dialog>
+<dialog id="brief" aria-labelledby="bt"><div id="bc"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 <script>{
 const CH=['Just Like Paradise','Paradise Lost','Tits Ass Drug Money','Vice City, Baby','Top of the World, Ma'];
@@ -341,8 +366,11 @@ const CAT={cash:'Argent et armes',car:'Véhicules',sec:'Secrets et délires'};
 const CODES=[['250 000 $','↑→↓←↑←↓→','Finir l’histoire'],['Concentration illimitée','↓↑↑↓↑↓↑↓↑→','Finir l’histoire'],['Gilet pare-balles','↓↑←↑↑↑↑↑↓↓','100 séances de sport'],['Munitions au maximum','↓↑→↓←←↑↑↓←','25 médailles de bronze au tir'],['Munitions infinies','↓↑→↓←←↑↓↓↓','25 médailles d’argent au tir'],['Sans rechargement','↓↑→↓←←↑↓↓↑','25 médailles d’or au tir'],['Force d’impact','↓↑←←→↓↓↑↓','Finir l’histoire'],['Ballons explosifs','↓↑←←→↓↓↑→','20 ennemis touchés par explosion'],['Bouteilles explosives','↓↑←←→↓↓↑←','100 cocktails Molotov'],['Véhicules béliers','↓↑←←→↓←↑↓','25 ennemis éliminés en véhicule'],['Plus d’étoiles','←↓→↓↑→↑','Semer 50 fois 3 étoiles'],['Pression policière en hausse','←↓→↓↑↓↑','Semer 25 fois 3 étoiles'],['Ivresse','↑←→↑↑←→↑←→','2 500 $ d’alcool'],['Changer la météo','↓→↑↓→↑→','Finir l’histoire'],['Avancer l’heure','↓→↑↓→↑↑','10 montres de collection'],['Citadine Boomazoom','←↑→↓←←↑←','5 défis shopping']];
 const TABS=[['now','Copilote'],['game','Mon jeu'],['help','Aide']];
 
-const $=s=>document.querySelector(s),blank=()=>({start:0,t:0,skip:{},fun:{},nofun:{},seen:{},pick:{},done:{},miss:{},boost:{},cnt:{},pad:'ps',note:''});
-let S=blank(),tab='now',open=new Set(),shown=new Set(),sub='cmd',gsub='mis',undo;
+const $=s=>document.querySelector(s),blank=()=>({start:0,t:0,skip:{},fun:{},nofun:{},seen:{},pick:{},plan:{},done:{},miss:{},boost:{},cnt:{},pad:'ps',note:''});
+let S=blank(),tab='now',open=new Set(),shown=new Set(),sub='cmd',gsub='mis',hsub='ask',undo,bUndo=null;
+const dopen=new Set(),bopen=new Set(),ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`,FL='<svg class="fl" aria-hidden="true"><use href="#fl"/></svg>';
+const GLO={'Snap Gun':'l’outil qui crochète les portes verrouillées. On l’obtient avec les missions de Yasmani.','WAiNK':'l’appli du téléphone qui scanne ce que tu vises.','BuckMe':'l’appli d’argent du téléphone, avec ton compte et ton épargne.','loneur de clé':'le cloneur de clé ouvre et démarre les voitures récentes.','Family Savings':'l’épargne commune de Jason et Lucia, dans l’appli BuckMe.','lanque de gang':'une planque de gang est un lieu gardé : élimine tout le monde pour la nettoyer.'};
+const glo=t=>Object.entries(GLO).filter(([k])=>t.includes(k)).map(([k,d])=>`<p class="glo">${/^[A-Z]/.test(k)?`<b>${k}</b> : `:''}${/^[A-Z]/.test(k)?d:d[0].toUpperCase()+d.slice(1)}</p>`).join('');
 const norm=d=>{const b=blank();for(const k in b)if(d&&d[k]!=null&&typeof d[k]===typeof b[k])b[k]=typeof b[k]==='object'?{...d[k]}:d[k];if(!PAD[b.pad])b.pad='ps';return b};
 try{S=norm(JSON.parse(localStorage.getItem('gta6')||'{}'));}catch{}
 if(!TABS.some(t=>t[0]===tab))tab='now';
@@ -351,13 +379,14 @@ const nd=()=>M.filter(m=>S.done[m.id]).length;
 const fmt=n=>Number(n).toLocaleString('fr-FR');
 const val=(k,max)=>k==='story'?nd():Math.min(max,Math.max(0,Number(S.cnt[k])||0));
 const key=s=>s.replace(/\{(.+?)\}/g,(_,k)=>`<kbd>${PAD[S.pad][k]||k}</kbd>`);
-const ck=(a,id,on,l)=>`<button class="ck" data-a="${a}" data-id="${id}" aria-pressed="${!!on}" aria-label="${l}">✓</button>`;
+const ck=(a,id,on,l)=>`<button class="ck" data-a="${a}" data-id="${id}" aria-pressed="${!!on}" aria-label="${l}">${ic('ok')}</button>`;
+const item=(k,c,on,t,sub,body)=>`<li class="it ${on?'ok':''}">${c}<details data-d="${k}" ${dopen.has(k)?'open':''}><summary><span><b>${t}</b>${sub?`<span class="sm soft">${sub}</span>`:''}</span></summary><div class="dd">${body}</div></details></li>`;
 
 function save(){S.t=Date.now();S.start=1;try{localStorage.setItem('gta6',JSON.stringify(S))}catch{}}
-function toast(t,prev){undo=prev;$('#toast span').textContent=t;$('#toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').hidden=true,6000)}
+function toast(t,prev,full){undo=prev&&{s:prev,full};const T=$('#toast'),d=$('#brief');(d.open?d:document.body).append(T);T.querySelector('span').textContent=t;T.querySelector('button').hidden=!prev;T.style.paddingRight=prev?'':'20px';T.style.minHeight='56px';T.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>T.hidden=true,6000)}
 const snap=()=>JSON.stringify(S);
 
-const missRow=m=>{const n=nxt(),past=n>IX[m.u]&&!S.miss[m.id],mi=M[IX[m.u]];return`<li class="it ${S.miss[m.id]?'ok':''}">${ck('miss',m.id,S.miss[m.id],'Fait : '+m.t)}<div><b>${m.t}</b><p>${m.h}</p><p class="sm soft">${past?'Délai passé':(m.k==='p'?'Pendant ':'Au plus tard avant ')+'« '+mi.t+' »'} · ${m.g}${m.q?' · <span class="tag">à confirmer</span>':''}</p></div></li>`};
+const missRow=m=>{const n=nxt(),past=n>IX[m.u]&&!S.miss[m.id];return item('m-'+m.id,ck('miss',m.id,S.miss[m.id],'Fait : '+m.t),S.miss[m.id],m.t,past?'Délai passé':(m.k==='p'?'Pendant ':'Avant ')+'« '+M[IX[m.u]].t+' »',`<p>${m.h}</p><p class="sm soft">À la clé : ${m.g}.${m.q?' <span class="tag">À confirmer</span>':''}</p>${glo(m.h+m.g)}`)};
 const NORET=new Set(['1-20','2-11','3-26','4-24','4-25','5-6','5-7']),FROM={medit:'1-14',bell:'1-16',shirley:'1-3'};
 let greet=false,pick=0,moved=false,briefFor=null;
 const checkGreet=()=>{greet=!moved&&nxt()<M.length&&nd()>0&&S.t>0&&Date.now()-S.t>7200000};
@@ -366,10 +395,12 @@ const left=x=>IX[x.u]-nxt();
 const avail=x=>!FROM[x.id]||nxt()>IX[FROM[x.id]];
 // Étapes avant la prochaine mission : urgences, puis ce qui se perd bientôt, puis l'envie du moment
 function steps(all){const i=nxt(),m=M[i];if(!m)return[];
-const w=MISS.filter(x=>x.c===m.c&&x.k==='a'&&i<=IX[x.u]&&avail(x)&&(all||!S.miss[x.id])).sort((a,b)=>IX[a.u]-IX[b.u]);
+// Le plan est fixé une fois par mission : rien ne s'ajoute quand on coche
+if(S.plan.m!==m.id){const w=MISS.filter(x=>x.c===m.c&&x.k==='a'&&i<=IX[x.u]&&avail(x)&&!S.miss[x.id]).sort((a,b)=>IX[a.u]-IX[b.u]);
 const near=w.filter(x=>left(x)===0),soon=w.filter(x=>left(x)>0),rot=soon.length?i%soon.length:0;
-const pickd=soon.filter(x=>left(x)<=3&&(all||!S.miss[x.id])).slice(0,3);if(!pickd.length&&soon.length)pickd.push(soon[rot],...(soon.length>1?[soon[(rot+1)%soon.length]]:[]));
-const o=[...near,...pickd].map(x=>({map:'miss',id:x.id,t:x.t,h:x.h,g:x.g,q:x.q,hot:left(x)===0,u:x.u,why:left(x)===0?`Dernière chance : ça disparaît si tu lances « ${m.t} ».`:`Disparaît dans ${left(x)} mission${left(x)>1?'s':''}, avant « ${M[IX[x.u]].t} ».`}));
+const pickd=soon.filter(x=>left(x)<=3).slice(0,3);if(!pickd.length&&soon.length)pickd.push(soon[rot],...(soon.length>1?[soon[(rot+1)%soon.length]]:[]));
+S.plan={m:m.id,ids:[...near,...pickd].map(x=>x.id).join(',')}}
+const o=S.plan.ids.split(',').map(k=>MISS.find(x=>x.id===k)).filter(x=>x&&(all||!S.miss[x.id])).map(x=>({map:'miss',id:x.id,t:x.t,h:x.h,g:x.g,q:x.q,hot:left(x)===0,u:x.u,why:left(x)===0?`Dernière chance : ça disparaît si tu lances « ${m.t} ».`:`Disparaît dans ${left(x)} mission${left(x)>1?'s':''}, avant « ${M[IX[x.u]].t} ».`}));
 return o}
 const todo=()=>steps().filter(x=>S.skip[x.map+x.id]!==M[nxt()].id);
 // 3 trucs fun par mission : un de chaque sorte, les ignorés reviennent 4 missions plus tard
@@ -379,82 +410,99 @@ function choose(cat,out){const i=nxt(),c=M[i]?M[i].c:5;return FUN.filter(f=>(!ca
 function funs(){const k=M[nxt()]?.id||'fin';if(S.pick.m!==k){const ids=[];for(const c of['cash','car','sec']){const x=choose(c,ids);if(x)ids.push(x)}while(ids.length<3){const x=choose('',ids);if(!x)break;ids.push(x)}for(const x of ids)S.seen[x]=nxt();S.pick={m:k,ids:ids.join(',')}}return S.pick.ids?S.pick.ids.split(',').map(fById).filter(f=>f&&!S.nofun[f.id]):[]}
 function swap(id){const ids=S.pick.ids.split(','),x=choose(fById(id).cat,ids)||choose('',ids);S.pick.ids=(x?ids.map(y=>y===id?x:y):ids.filter(y=>y!==id)).join(',');if(x)S.seen[x]=nxt();return!!x}
 const revealed=new Set();
-const funRow=f=>`<li class="it ${S.fun[f.id]?'ok':''}">${ck('fun',f.id,S.fun[f.id],'Fait : '+f.t)}<div><span class="tag">${CAT[f.cat]}</span><br><b>${f.t}</b><p>${f.h}</p>${f.cat==='sec'&&!revealed.has(f.id)&&!S.fun[f.id]?'':`<p class="sm soft">${f.cat==='sec'?'Ce que tu y trouves':'À la clé'} : ${f.g}</p>`}<div class="lk">${f.cat==='sec'&&!revealed.has(f.id)&&!S.fun[f.id]?`<button data-a="rev" data-id="${f.id}">Révéler</button>`:''}<button data-a="tell" data-id="fun:${f.id}">Dis-m’en plus</button>${S.fun[f.id]?'':`<button data-a="swap" data-id="${f.id}">Autre idée</button><button data-a="nofun" data-id="${f.id}">Pas intéressé</button>`}</div></div></li>`;
+const funRow=f=>{const hid=f.cat==='sec'&&!revealed.has(f.id)&&!S.fun[f.id],B=(a,t,i=f.id)=>`<button data-a="${a}" data-id="${i}">${t}</button>`;return item('f-'+f.id,ck('fun',f.id,S.fun[f.id],'Fait : '+f.t),S.fun[f.id],f.t,CAT[f.cat],`<p>${f.h}</p>${hid?'':`<p class="sm soft">${f.cat==='sec'?'Ce que tu y trouves':'À la clé'} : ${f.g}.</p>`}${glo(f.h+(hid?'':f.g))}<div class="lk">${hid?B('rev','Révéler'):''}${B('tell','Dis-m’en plus','fun:'+f.id)}${S.fun[f.id]?'':B('swap','Autre idée')+B('nofun','Pas intéressé')}</div>`)};
+const setAside=()=>{const a=FUN.filter(f=>S.nofun[f.id]);return a.length?`<details data-d="aside" ${dopen.has('aside')?'open':''}><summary><span class="soft">${a.length} idée${a.length>1?'s':''} écartée${a.length>1?'s':''}</span></summary><ul>${a.map(f=>`<li class="it" style="align-items:center"><div>${f.t}</div><button data-a="backfun" data-id="${f.id}">Remettre</button></li>`).join('')}</ul></details>`:''};
 const during=m=>m?MISS.filter(x=>x.k==='p'&&x.u===m.id&&!S.miss[x.id]):[];
-const saveTip=m=>m&&NORET.has(m.id)?'Fais d’abord une sauvegarde manuelle à part : après cette mission, pas de retour en arrière.':'';
-function card(){const i=nxt(),m=M[i],B=(a,t,go,id)=>`<button ${go?'class="go"':''} data-a="${a}" ${id?`data-id="${id}"`:''}>${t}</button>`,W=(h1,h2,p,b,x='')=>`<h1>${h1}</h1><h2>${h2}</h2>${p}<div class="row">${b}</div>${x}`;
-if(!started()){if(!pick)return W('Copilote GTA 6','Salut ! Tu en es où ?','<p>Dis-le-moi et je te guide, une étape à la fois.</p>',B('begin','Je commence le jeu',1)+B('pick','J’ai déjà commencé',0,'9'));
-if(pick===9)return W('Copilote GTA 6','Quel chapitre ?','<p>Je ne te montre que les missions de celui-là.</p>',CH.map((_,k)=>B('pick','Chapitre '+(k+1),0,''+(k+1))).join(''));
-return W(`Copilote GTA 6 · chapitre ${pick}`,'Quelle mission dois-tu faire ?',`<label for="sel">Ta prochaine mission</label><select id="sel">${M.filter(x=>x.c===pick).map(x=>`<option value="${x.id}">${x.n}. ${x.t}</option>`).join('')}</select>`,B('sel','C’est celle-là',1)+B('pick','Autre chapitre',0,'9'))}
-if(!m){const c=G.flatMap(g=>g[1]).filter(x=>val(x[0],x[2])<x[2]).sort((a,b)=>val(b[0],b[2])/b[2]-val(a[0],a[2])/a[2])[0];return W('Copilote GTA 6','Histoire terminée !',c?`<p>Prochain objectif, le plus proche du but : <b>${c[1]}</b>, ${fmt(val(c[0],c[2]))} sur ${fmt(c[2])}.</p>`:'<p>Et le 100 % aussi. Chapeau.</p>',B('tab','Suivre le 100 %',1,'cent'))}
-if(greet)return W('Te revoilà !',`Tu as fini « ${m.t} » ?`,`<p>C’était ta mission en cours.${S.note?' Tu avais noté : ':''}<span id="gn"></span></p>`,B('done','Oui, finie',1,m.id)+B('nog','Pas encore'));
+const saveTip=m=>m&&NORET.has(m.id)?'Fais une sauvegarde manuelle à part. Après cette mission, pas de retour en arrière.':'';
+const saveBox=m=>saveTip(m)?`<div class="save">${ic('i-save')}<p>${saveTip(m)}</p></div>`:'';
+function card(){const i=nxt(),m=M[i],B=(a,t,go,id)=>`<button ${go?'class="go"':''} data-a="${a}" ${id?`data-id="${id}"`:''}>${t}</button>`,W=(ctx,h,p,b,x='')=>`<h1>${h}</h1>${ctx?`<p class="ctx">${ctx}</p>`:''}${p}<div class="row">${b}</div>${x}`;
+if(!started()){if(!pick)return W('','Salut ! Tu en es où ?','<p>Dis-le-moi et je te guide, une étape à la fois.</p>',B('begin','Je commence le jeu',1)+B('pick','J’ai déjà commencé',0,'9'));
+if(pick===9)return W('','Quel chapitre ?','<p>Je ne te montre que les missions de celui-là.</p>',CH.map((_,k)=>B('pick','Chapitre '+(k+1),0,''+(k+1))).join(''));
+return W('','Quelle mission dois-tu faire ?',`<label for="sel">Ta prochaine mission</label><select id="sel">${M.filter(x=>x.c===pick).map(x=>`<option value="${x.id}">${x.n}. ${x.t}</option>`).join('')}</select>`,B('sel','C’est celle-là',1)+B('pick','Autre chapitre',0,'9'))}
+if(!m){const c=G.flatMap(g=>g[1]).filter(x=>val(x[0],x[2])<x[2]).sort((a,b)=>val(b[0],b[2])/b[2]-val(a[0],a[2])/a[2])[0];return W('','Histoire terminée !',c?`<p>Prochain objectif, le plus proche du but : <b>${c[1]}</b>, ${fmt(val(c[0],c[2]))} sur ${fmt(c[2])}.</p>`:'<p>Et le 100 % aussi. Chapeau.</p>',B('tab','Suivre le 100 %',1,'cent'))}
+if(greet)return W('Te revoilà ! C’était ta mission en cours.',`Tu as fini « ${m.t} » ?`,`${S.note?'<p>Tu avais noté : <span id="gn"></span></p>':''}`,B('done','Oui, finie',1,m.id)+B('nog','Pas encore'));
 const l=todo(),tot=steps(1).length,x=l[0];
-if(x)return W(`Avant « ${m.t} » · encore ${l.length} étape${l.length>1?'s':''}`,x.t,`<p>${x.h}</p><p class="why">${x.why}</p><p class="soft">À la clé : ${x.g}.${x.q?' Info à confirmer.':''}</p>`,B('step','C’est fait',1,x.map+':'+x.id)+B('skip',x.hot?'Tant pis, j’avance':'Plus tard',0,x.map+':'+x.id)+B('how','Comment faire ?',0,x.map+':'+x.id));
+if(x)return W(`Encore ${l.length} chose${l.length>1?'s':''} avant « ${m.t} »`,x.t,`<p>${x.h}</p><p class="why">${x.why}</p><p class="soft">À la clé : ${x.g}.${x.q?' Info à confirmer.':''}</p>${glo(x.h+x.g)}`,B('step','C’est fait',1,x.map+':'+x.id)+B('skip',x.hot?'Tant pis, j’avance':'Plus tard',0,x.map+':'+x.id)+B('how','Comment faire ?',0,x.map+':'+x.id));
 const d=during(m),sv=saveTip(m);
-return W(`Chapitre ${m.c} · mission ${m.n}`,`Lance « ${m.t} »`,`<p>${m.d}</p>${sv?`<p class="why">${sv}</p>`:''}${d.length?`<p class="why">Pendant la mission, pense à :</p><ul>${d.map(x=>`<li><b>${x.t}</b>. ${x.h}</li>`).join('')}</ul>`:''}`,B('done','Mission finie',1,m.id)+B('stuck','Je suis bloqué'))}
-function hero(){$('#next').innerHTML=card();const g=$('#gn');if(g)g.textContent=greet?S.note:'';if(canSay()&&started()&&M[nxt()])$('#next .row').insertAdjacentHTML('beforeend','<button data-a="say">Écouter</button>')}
-const row=(x,sub)=>`<li class="it ${S[x.map][x.id]?'ok':''}">${ck('step',x.map+':'+x.id,S[x.map][x.id],'Fait : '+x.t)}<div><b>${x.t}</b><p>${x.h}</p>${sub?`<p class="sm soft">${sub}</p>`:''}</div></li>`;
-// Brief ouvert à chaque mission validée
+return W(`Chapitre ${m.c} · mission ${m.n}`,`Lance « ${m.t} »`,`<p>${m.d}</p>${saveBox(m)}${d.length?`<p class="why">Pendant la mission, pense à :</p><ul>${d.map(x=>`<li><b>${x.t}</b>. ${x.h}</li>`).join('')}</ul>`:''}`,B('done','Mission finie',1,m.id)+B('stuck','Je suis bloqué'))}
+function hero(){$('.hero').classList.toggle('on',!!started());$('.hero').hidden=tab!=='now';$('#next').innerHTML=card();const g=$('#gn');if(g)g.textContent=greet?S.note:'';if(canSay()&&started()&&M[nxt()])$('#next .row').insertAdjacentHTML('beforeend','<button data-a="say">Écouter</button>')}
+const row=(x,sub)=>item('s-'+x.id,ck('step',x.map+':'+x.id,S[x.map][x.id],'Fait : '+x.t),S[x.map][x.id],x.t,sub,`<p>${x.h}</p><p class="sm soft">À la clé : ${x.g}.</p>${glo(x.h+x.g)}<div class="lk"><button data-a="how" data-id="miss:${x.id}">Comment faire ?</button></div>`);
+// Brief : trois lignes, le détail au toucher
 let briefIds=null;
-const WOW=['Pliée, bien joué.','Propre. Ou presque.','Encore une de moins.','La police ne s’en remet pas.','T’es chaud, on continue.','Facile, non ?'];
+const WOW=['Pliée, bien joué.','Propre. Ou presque.','Encore une de moins.','La police ne s’en remet pas.','T’es chaud, on continue.','Facile, non ?'];
+const list=a=>a.slice(0,3).map(x=>x.t).join(', ')+(a.length>3?'…':'');
 function brief(){const d=$('#brief'),m=M[nxt()],prev=briefFor&&M[IX[briefFor]];if(!briefIds)briefIds={s:steps().map(x=>x.id),f:prev?MISS.filter(x=>x.k==='p'&&x.u===prev.id&&!S.miss[x.id]).map(x=>x.id):[]};
-const by=id=>{const x=MISS.find(x=>x.id===id);return{map:'miss',id,t:x.t,h:x.h,g:x.g,hot:m&&left(x)===0,why:m&&left(x)>0?`Disparaît dans ${left(x)} mission${left(x)>1?'s':''}, avant « ${M[IX[x.u]].t} ».`:''}};
-const L=briefIds.s.map(by),hot=L.filter(x=>x.hot),soon=L.filter(x=>!x.hot),f=briefIds.f.map(by),w=during(m),sv=saveTip(m),fu=funs();
-const sec=(t,a,fn)=>a.length?`<section><h3>${t}</h3><ul>${a.slice(0,4).map(x=>row(x,fn(x))).join('')}</ul>${a.length>4?`<details data-more="1" ${brief.more?'open':''}><summary>Voir les ${a.length-4} autres</summary><ul>${a.slice(4).map(x=>row(x,fn(x))).join('')}</ul></details>`:''}</section>`:'';
-const key='À la clé : ',top=d.scrollTop;d.innerHTML=`<div class="dh"><p>${prev?`« ${prev.t} » ? ${WOW[IX[prev.id]%WOW.length]}`:'Ok, je sais où tu en es.'}</p><h2 id="bt" style="padding-top:6px">${m?`Avant de lancer « ${m.t} »`:'Tu as fini l’histoire !'}</h2></div><div class="db">${m?`${sec('Au fait, tu y as pensé pendant la mission ?',f,x=>key+x.g)}${sec('Ça disparaît si tu lances la suite',hot,x=>key+x.g)}${sec('Ça disparaît bientôt',soon,x=>x.why)}${w.length?`<section><h3>Pendant « ${m.t} », ne rate pas</h3><ul>${w.map(x=>`<li class="it"><div><b>${x.t}</b><p>${x.h}</p></div></li>`).join('')}</ul></section>`:''}${L.length+f.length+w.length?'':'<p>Rien ne presse côté histoire, tu peux enchaîner ou t’amuser un peu.</p>'}`:'<p>Place au 100 %, et aux codes de triche si tu veux tout casser.</p>'}${fu.length?`<section><h3>Et pour le fun</h3><ul>${fu.map(funRow).join('')}</ul></section>`:''}${sv?`<p class="why">${sv}</p>`:''}</div><div class="df row"><button class="go" data-a="shut">${L.length?'Guide-moi':'C’est parti'}</button>${canSay()&&m?'<button data-a="sayb">Écouter</button>':''}<button data-a="undo">Annuler</button></div>`;
-if(!d.open){d.showModal();d.scrollTop=0;d.querySelector('[data-a=shut]').focus({preventScroll:true})}else d.scrollTop=top}
-function openBrief(id){briefFor=id;briefIds=null;brief.more=false;brief()}
-const speech=()=>{const m=M[nxt()],l=todo();return m?(l.length?`Avant de lancer ${m.t}, ${l.length>1?l.length+' choses':'une chose'} à faire. `+l.slice(0,4).map(x=>`${x.t}. ${x.h} ${x.why}`).join(' '):`Tu peux lancer ${m.t}. ${m.d}`)+' '+during(m).map(x=>`Pendant la mission : ${x.t}. ${x.h}`).join(' ')+' '+saveTip(m)+' Et pour le fun : '+funs().filter(f=>!S.fun[f.id]).map(f=>f.t+'. '+f.h).join(' '):''};
+const by=id=>{const x=MISS.find(x=>x.id===id);return{map:'miss',id,t:x.t,h:x.h,g:x.g,u:x.u,hot:m&&left(x)===0}};
+const L=briefIds.s.map(by),hot=L.filter(x=>x.hot),soon=L.filter(x=>!x.hot),f=briefIds.f.map(by),w=during(m),fu=funs(),rest=a=>a.filter(x=>!S[x.map||'fun'][x.id]);
+const line=(k,t,sub,body)=>`<details class="ln" data-l="${k}" ${bopen.has(k)?'open':''}><summary><span><b>${t}</b><span class="sm soft" style="display:block">${sub}</span></span></summary>${body}</details>`,ul=a=>`<ul>${a.join('')}</ul>`,pl=(n,a,b)=>n>1?`${n} ${b}`:`${n} ${a}`;
+const A=rest(hot).length,Z=rest(soon).length,out=[];
+if(L.length)out.push(line('av',A?pl(A,'chose disparaît','choses disparaissent')+' si tu continues':Z?pl(Z,'chose disparaît','choses disparaissent')+' bientôt':'Rien ne va te manquer',A+Z?list(rest(A?hot:soon)):'Tout est fait, bravo.',ul(hot.map(x=>row(x,'')))+(soon.length?(hot.length?'<h3>Ça peut attendre un peu</h3>':'')+ul(soon.map(x=>row(x,'Avant « '+M[IX[x.u]].t+' »'))):'')));
+if(f.length+w.length)out.push(line('pe',w.length?pl(w.length,'chose','choses')+' à guetter dans « '+m.t+' »':'Tu as pensé à ça ?',list(w.length?w:f),(f.length?`<h3>Tu l’as fait dans « ${prev.t} » ?</h3>${ul(f.map(x=>row(x,'')))}`:'')+(w.length?`<h3>À guetter dans « ${m.t} »</h3>${ul(w.map(x=>item('w-'+x.id,'',0,x.t,'',`<p>${x.h}</p><p class="sm soft">À la clé : ${x.g}.</p>`)))}`:'')));
+if(fu.length)out.push(line('fu',pl(fu.length,'truc fun à tenter','trucs fun à tenter'),list(fu),ul(fu.map(funRow))));
+const c=$('#bc'),top=d.scrollTop,ae=document.activeElement,fa=ae?.dataset?.a,fi=ae?.dataset?.id;
+c.innerHTML=`<div class="dh ${brief.party?'party':''}">${brief.party?[8,22,37,52,66,80,92].map((x,i)=>`<i class="fe" style="left:${x}%;animation-delay:${i*37%5*.09}s"></i>`).join(''):''}${FL}<div><h2 id="bt">${prev?WOW[IX[prev.id]%WOW.length]:'Voilà où tu en es.'}</h2><p style="padding-top:6px">${prev?`« ${prev.t} », c’est fait. `:''}${m?`La suite : « ${m.t} ».`:'Tu as fini l’histoire ! Place au 100 %.'}</p>${bUndo?`<button class="lnk" data-a="unbrief">${prev?'En fait, je ne l’ai pas finie':'Ce n’est pas la bonne mission'}</button>`:''}</div><button class="x" data-a="x" aria-label="Fermer">${ic('i-x')}</button></div><div class="db">${saveBox(m)}<div>${out.join('')}</div></div><div class="df row"><button class="go" data-a="shut">${m&&A+Z?'Guide-moi':'C’est parti'}</button>${canSay()&&m?'<button data-a="sayb">Écouter</button>':''}</div>`;
+if(!d.open){d.showModal();d.scrollTop=0;c.querySelector('[data-a=shut]').focus({preventScroll:true})}else{d.scrollTop=top;if(fa)[...c.querySelectorAll(`[data-a="${fa}"]`)].find(x=>x.dataset.id===fi)?.focus({preventScroll:true})}brief.party=false}
+function openBrief(id,back){briefFor=id;bUndo=back||null;briefIds=null;bopen.clear();dopen.clear();brief.party=!!id;$('#toast').hidden=true;brief()}
+const speech=()=>{const m=M[nxt()],l=todo();return m?(l.length?`Avant de lancer ${m.t}, ${l.length>1?l.length+' choses':'une chose'} à faire. `+l.slice(0,4).map(x=>`${x.t}. ${x.h}`).join(' ')+(l[0].hot?' Après, ce sera trop tard.':''):`Tu peux lancer ${m.t}. ${m.d}`)+' '+during(m).map(x=>`Pendant la mission : ${x.t}. ${x.h}`).join(' ')+' '+saveTip(m)+' Et pour le fun : '+funs().filter(f=>!S.fun[f.id]).map(f=>f.t+'. '+f.h).join(' '):''};
 // voix
 const synth=window.speechSynthesis;const canSay=()=>!!synth;const hush=()=>synth?.cancel();const say=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=synth.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;synth.speak(u)};
 // fin voix
 const V={
 now(){const m=M[nxt()];if(!started())return`<div class="sec"><h2>Comment je t’accompagne</h2><ul class="pl"><li class="it"><div><b>Je te dis quoi faire maintenant</b><p>Une seule chose à la fois, avec le lieu et la raison.</p></div></li><li class="it"><div><b>Tu valides ta mission</b><p>Je t’ouvre un brief : ce qui va disparaître, et trois trucs fun à faire avant la suivante.</p></div></li><li class="it"><div><b>Tu bloques ?</b><p>J’ouvre Claude avec ta mission déjà indiquée, sans te gâcher la suite.</p></div></li></ul></div>`;
-const l=m?todo():[];return`<div class="two"><section class="sec"><h2>${m?'Ton plan':'Et maintenant ?'}</h2>${m?`<ul class="pl">${l.map((x,k)=>`<li class="it ${k||greet?'':'cur'}"><div><b>${x.t}</b><p class="soft">${x.why}</p></div></li>`).join('')}<li class="it ${l.length||greet?'':'cur'}"><div><b>Lance « ${m.t} »</b><p class="soft">${m.d}</p></div></li><li class="it"><div><b>Reviens me voir</b><p class="soft">Valide la mission et je te fais le brief suivant.</p></div></li></ul><div class="row"><button data-a="brief">Revoir le brief</button><button data-a="tab" data-id="miss">Tout ce qui peut se perdre</button></div>`:'<p>Les codes de triche sont débloqués et le 100 % t’attend.</p>'}</section>
-<section class="sec"><h2>Envie d’une pause ?</h2><ul>${funs().map(funRow).join('')||'<li>Tu as tout fait pour l’instant. Avance un peu, j’en aurai d’autres.</li>'}</ul>
+const l=m?todo():[],hot=l.filter(x=>x.hot),soon=l.filter(x=>!x.hot);return`<div class="two"><section class="sec"><h2>${m?'Ton plan':'Et maintenant ?'}</h2>${m?`${hot.length?`<div><p class="why">Dernière chance avant « ${m.t} »</p><ul>${hot.map(x=>row(x,'')).join('')}</ul></div>`:''}${soon.length?`<div><p><b>${hot.length?'Ça peut attendre un peu':'Tant que tu y es'}</b></p><ul>${soon.map(x=>row(x,'Avant « '+M[IX[x.u]].t+' »')).join('')}</ul></div>`:''}${l.length?'':`<p>Rien à faire avant « ${m.t} ». Lance-la, puis valide-la ici : je te ferai le brief suivant.</p>`}<div class="row">${l.length>1?'<button data-a="alldone">Tout est fait</button><button data-a="allskip">Tant pis pour le reste</button>':''}<button data-a="brief">Revoir le brief</button></div>`:'<p>Les codes de triche sont débloqués et le 100 % t’attend.</p>'}</section>
+<section class="sec"><h2>Envie d’une pause ?</h2><ul>${funs().map(funRow).join('')||'<li>Tu as tout fait pour l’instant. Avance un peu, j’en aurai d’autres.</li>'}</ul>${setAside()}
 <label for="note"><b>Note pour la prochaine fois</b></label><textarea id="note" rows="3" placeholder="Ex. : voiture garée à Hamlet, 12 000 $ à déposer"></textarea><p class="sm soft">Je te la rappelle à ton retour.</p></section></div>`},
-mis(){const i=nxt(),cc=M[i]?.c||5;return`<div class="sec"><h2>Missions de l’histoire</h2><p class="soft">Touche « J’en suis ici » pour cocher tout ce qui précède. Les chapitres suivants restent masqués.</p>${CH.map((t,k)=>{const c=k+1,a=M.filter(m=>m.c===c),d=a.filter(m=>S.done[m.id]).length,hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}${hid?'':' · '+t}</h3> <span class="soft">${d} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher les ${a.length} missions (spoilers)</button></div>`:`<ul>${a.map(m=>`<li class="it ${S.done[m.id]?'ok':''} ${M[i]===m?'cur':''}">${ck('done',m.id,S.done[m.id],'Faite : '+m.t)}<div><b>${m.n}. ${m.t}</b><p class="soft">${m.d}</p>${M[i]===m?'<span class="tag">Tu es ici</span>':`<button class="sm" data-a="here" data-id="${m.id}" style="margin-top:6px">J’en suis ici</button>`}</div></li>`).join('')}</ul>`}</details>`}).join('')}</div>`},
-miss(){const cc=M[nxt()]?.c||5;return`<div class="sec"><h2>Ce qui se perd si tu avances</h2><p class="soft">Garde une sauvegarde manuelle à part avant chaque fin de chapitre : on ne peut pas revenir en arrière autrement.</p>${CH.map((_,k)=>{const c=k+1,a=MISS.filter(m=>m.c===c).sort((x,y)=>IX[x.u]-IX[y.u]),hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}</h3> <span class="soft">${a.filter(m=>S.miss[m.id]).length} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher (spoilers)</button></div>`:`<ul class="cols">${a.map(missRow).join('')}</ul>`}</details>`}).join('')}<p><a href="https://game-checklists.com/gta6/guides/missables/">Liste complète avec les codes de garage (en anglais)</a></p></div>`},
+mis(){const i=nxt(),cc=M[i]?.c||5;return`<div class="sec"><h2>Missions de l’histoire</h2>${CH.map((t,k)=>{const c=k+1,a=M.filter(m=>m.c===c),d=a.filter(m=>S.done[m.id]).length,hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}${hid?'':' : '+t}</h3><span class="soft">${d} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher les ${a.length} missions (spoilers)</button></div>`:(()=>{const R=m=>`<li class="it ${S.done[m.id]?'ok':''} ${M[i]===m?'cur':''}">${ck('done',m.id,S.done[m.id],'Faite : '+m.t)}<div><b>${m.n}. ${m.t}</b><p class="soft">${m.d}</p>${M[i]===m?'<span class="tag">Tu es ici</span>':`<div class="lk"><button data-a="here" data-id="${m.id}">J’en suis ici</button></div>`}</div></li>`,F=c===cc?a.filter(m=>S.done[m.id]):[],O=a.filter(m=>!F.includes(m));return(F.length?`<details data-d="done" style="border-top:1px solid var(--line)" ${dopen.has('done')?'open':''}><summary><span class="soft">${F.length} mission${F.length>1?'s':''} déjà faite${F.length>1?'s':''}</span></summary><ul>${F.map(R).join('')}</ul></details>`:'')+`<ul>${O.map(R).join('')}</ul>`})()}</details>`}).join('')}</div>`},
+miss(){const cc=M[nxt()]?.c||5;return`<div class="sec"><h2>Ce qui se perd si tu avances</h2><p class="soft">Garde une sauvegarde manuelle à part avant chaque fin de chapitre : on ne peut pas revenir en arrière autrement.</p>${CH.map((_,k)=>{const c=k+1,a=MISS.filter(m=>m.c===c).sort((x,y)=>(nxt()>IX[x.u])-(nxt()>IX[y.u])||IX[x.u]-IX[y.u]),hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}</h3><span class="soft">${a.filter(m=>S.miss[m.id]).length} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher (spoilers)</button></div>`:`<ul class="cols">${a.map(missRow).join('')}</ul>`}</details>`}).join('')}<p><a href="https://game-checklists.com/gta6/guides/missables/">Liste complète avec les codes de garage (en anglais)</a></p></div>`},
 cent(){const all=G.flatMap(g=>g[1]),r=all.map(x=>val(x[0],x[2])/x[2]),p=Math.floor(r.reduce((a,b)=>a+b,0)/r.length*100);return`<div class="stackv"><section class="sec"><h2>Objectif 100 %</h2><div class="row"><span class="big">${p} %</span><p style="flex:1 1 240px">${r.filter(x=>x>=1).length} exigences sur ${all.length} terminées. C’est une moyenne : le jeu peut compter autrement. Tout reste faisable après l’histoire.</p></div><p><a href="https://www.journaldugeek.com/2026/11/27/gta-6-assurez-vous-davoir-tout-fait-grace-a-cette-carte-interactive/">Carte interactive gratuite pour trouver les objets</a></p></section>${G.map(([t,a])=>`<section class="sec"><h3>${t}</h3><div class="cols">${a.map(([k,n,max,u])=>{const v=val(k,max);return`<div class="ct ${v>=max?'full':''}"><label for="c-${k}"><b>${n}</b> <span class="soft">sur ${fmt(max)}${u?' $':''}</span></label>${k==='story'?`<span>${v} · suit tes missions cochées</span>`:`<div class="row"><button data-a="dec" data-id="${k}" aria-label="Moins, ${n}">−</button><input type="number" inputmode="numeric" min="0" max="${max}" id="c-${k}" data-k="${k}" value="${v}"><button data-a="inc" data-id="${k}" aria-label="Plus, ${n}">+</button></div>`}<div class="bar"><i style="width:${v/max*100}%"></i></div></div>`}).join('')}</div></section>`).join('')}</div>`},
 tips(){const L=[['cmd','Commandes'],['base','Bases'],['cash','Argent et armes'],['boost','Bonus permanents'],['code','Codes de triche']];return`<div class="sec"><div class="row">${L.map(([k,t])=>`<button data-a="sub" data-id="${k}" class="${sub===k?'go':''}" aria-pressed="${sub===k}">${t}</button>`).join('')}</div>${{
 cmd:()=>`<div class="row"><h2 style="flex:1 1 200px">Commandes utiles</h2><button data-a="pad">${S.pad==='ps'?'PS5':'Xbox'} · changer</button></div><div class="cols">${CMD.map(([t,a])=>`<section style="padding-bottom:20px"><h3 style="padding-block:10px">${t}</h3><ul>${a.map(([n,k])=>`<li class="it"><div><b>${n}</b><p style="margin-top:6px">${key(k)}</p></div></li>`).join('')}</ul></section>`).join('')}</div>`,
-base:()=>`<h2>À savoir dès le début</h2><ul class="cols">${TIPS.map(([t,d])=>`<li class="it"><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul><p><a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">Les 50 astuces de jeuxvideo.com</a></p>`,
+base:()=>`<h2>À savoir dès le début</h2><ul class="cols">${TIPS.map(([t,d])=>`<li class="it"><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul><h2 style="padding-top:16px">Petit lexique</h2><div class="dd">${glo(Object.keys(GLO).join(' '))}</div><p><a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">Les 50 astuces de jeuxvideo.com</a></p>`,
 cash:()=>`<h2>7 lieux sans ennemis</h2><ul class="cols">${SPOTS.map(([t,d,g])=>`<li class="it"><div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul><h2 style="padding-top:20px">6 banques sans alarme</h2><p class="soft">Passe par la porte dérobée avec le Snap Gun. Le brouilleur de colorant, obtenu dans Credit Check au chapitre 3, protège les billets.</p><ul class="cols">${BANKS.map(([t,d,g])=>`<li class="it"><div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul><p class="sm soft">* Montant avec la chambre forte, accessible à la fin du chapitre 4. Les sommes varient selon les parties.</p>`,
 boost:()=>`<h2>8 bonus à vie</h2><p class="soft">Ces missions cachées augmentent tes jauges pour toujours. Coche celles que tu as.</p><ul class="cols">${BOOST.map(([k,t,g,d])=>`<li class="it ${S.boost[k]?'ok':''}">${ck('boost',k,S.boost[k],'Obtenu : '+t)}<div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul>`,
 code:()=>`<h2>Codes de triche</h2><p><b>Ils ne marchent qu’après les 91 missions.</b> Un code coupe les trophées et les sauvegardes pour toute la session : sauvegarde avant, puis recharge ta partie.</p><p>Sors le téléphone, ${key('maintiens {L1} et appuie sur {R1}')}, puis tape la suite à la croix.</p><ul class="cols">${CODES.map(([t,c,d])=>`<li class="it"><div><b>${t}</b><p class="code">${c}</p><p class="sm soft">À débloquer : ${d}</p></div></li>`).join('')}</ul><p><a href="https://www.palais-des-goodies.fr/blog/gta-6/gta-6-codes-de-triche-liste-complete-61-codes.html">Les 61 codes, dont ceux encore à confirmer</a></p>`}[sub]()}</div>`}};
-V.game=()=>`<div class="row" style="padding-bottom:24px">${[['mis','Missions'],['miss','À ne pas rater'],['cent','100 %']].map(([k,t])=>`<button data-a="tab" data-id="${k}" class="${gsub===k?'go':''}" aria-pressed="${gsub===k}">${t}</button>`).join('')}</div>`+V[gsub]();V.help=()=>V.tips();
-function draw(){hero();$('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-id="${k}" aria-current="${k===tab}">${t}</button>`).join('');$('#ask').hidden=tab!=='help';{const f=document.activeElement,fid=f?.dataset?.id,fa=f?.dataset?.a;$('#view').innerHTML=V[tab]();const n=$('#note');if(n)n.value=S.note;if(fid&&!f.isConnected)document.querySelector(`#view [data-a="${fa}"][data-id="${fid}"]`)?.focus({preventScroll:true})}}
-function go(t){hush();if(['mis','miss','cent'].includes(t)){gsub=t;t='game'}tab=t;try{localStorage.setItem('gta6tab',t)}catch{}draw();const y=$('nav').offsetTop;if(scrollY>y||t!=='now')scrollTo({top:t==='now'?0:$('.hero').offsetHeight})}
+const seg=(a,cur,L)=>`<div class="seg">${L.map(([k,t])=>`<button data-a="${a}" data-id="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>`;
+const mood=()=>{const n=nd();return n===M.length?'Histoire bouclée. Reste le 100 %.':n<1?'Page blanche. On écrit ça ensemble.':`${n} mission${n>1?'s':''} bouclée${n>1?'s':''}, ${M.length-n} à venir. ${n<30?'Bon début.':n<65?'On tient le rythme.':'La fin approche.'}`};
+V.game=()=>V[gsub]();V.help=()=>hsub==='tips'?V.tips():'';
+const HEAD={now:()=>'',game:()=>`<div class="hd">${FL}<div><h1>Mon jeu</h1><p class="soft">${mood()}</p></div></div>`+seg('tab',gsub,[['mis','Missions'],['miss','À ne pas rater'],['cent','100 %']]),help:()=>`<div class="hd">${FL}<div><h1>Aide</h1><p class="soft">Une question, une commande, un code ? C’est ici.</p></div></div>`+seg('hsub',hsub,[['ask','Demander'],['tips','Guides']])};
+function draw(){hero();$('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-id="${k}" aria-current="${k===tab}">${ic('i-'+k)}${t}</button>`).join('');const f=document.activeElement,fid=f?.dataset?.id,fa=f?.dataset?.a;$('#head').innerHTML=HEAD[tab]();$('#ask').hidden=tab!=='help'||hsub!=='ask';$('#view').innerHTML=V[tab]();const n=$('#note');if(n)n.value=S.note;if(fa&&f&&!f.isConnected)[...document.querySelectorAll(`main [data-a="${fa}"],nav [data-a="${fa}"],#next [data-a="${fa}"]`)].find(x=>x.dataset.id===fid)?.focus({preventScroll:true})}
+function go(t){hush();const same=tab===t;if(['mis','miss','cent'].includes(t)){gsub=t;t='game'}tab=t;draw();if(!same)scrollTo({top:0})}
 const step=m=>m>=100000?10000:1;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,p=snap();
 if(a==='tab')return go(id);
 if(a==='sub'){sub=id;return draw()}
+if(a==='hsub'){hsub=id;return draw()}
 if(a==='show'){shown.add(+id);open.add(+id);return draw()}
 moved=true;
-if(a==='shut'){hush();$('#brief').close();return go('now')}
+if(a==='x'){$('#brief').close();return}
+if(a==='shut'){$('#brief').close();tab='';return go('now')}
 if(a==='brief')return openBrief(null);
 if(a==='say'||a==='sayb'){hush();return say(speech())}
-if(a==='undo'){hush();S=norm(JSON.parse(undo||p));$('#brief').close();save();return draw()}
+if(a==='unbrief'){const b=bUndo;S.done=b.done;S.pick=b.pick;S.seen=b.seen;bUndo=null;save();$('#brief').close();return}
 if(a==='nog'){greet=false;return draw()}
 if(a==='pick'){pick=+id;return draw()}
 if(a==='rev'){revealed.add(id);draw();if($('#brief').open)brief();return}
 if(a==='stuck')return claude('Je suis bloqué sur ma mission en cours. Donne-moi un pas-à-pas court.');
 if(a==='how'||a==='tell'){const[k,v]=id.split(':'),x=k==='fun'?fById(v):MISS.find(x=>x.id===v);return claude(`Comment faire « ${x.t} » dans GTA 6 ? Indice que j’ai : ${x.h} Donne-moi le lieu exact et un pas-à-pas court.${x.cat==='sec'&&!revealed.has(v)?'':` À la clé : ${x.g}.`}`)}
 if(a==='fun'){const f=fById(id);S.fun[id]=S.fun[id]?0:1;if(f.b)S.boost[f.b]=S.fun[id]}
-if(a==='swap'){if(!swap(id))toast('Plus d’autre idée pour l’instant',p)}
-if(a==='nofun'){S.nofun[id]=1;swap(id)}
+if(a==='swap'){if(!swap(id))toast('Plus d’autre idée pour l’instant')}
+if(a==='nofun'){S.nofun[id]=1;swap(id);toast('Idée écartée',p)}
+if(a==='backfun'){S.nofun[id]=0;S.seen[id]=-99;toast('Je te la reproposerai')}
+if(a==='alldone'||a==='allskip'){const l=todo();for(const x of l)if(a==='alldone')S.miss[x.id]=1;else S.skip['miss'+x.id]=M[nxt()].id;toast(a==='alldone'?'Tout est coché':'On laisse tomber le reste',p)}
 if(a==='begin'){save();return draw()}
-if(a==='step'){const[k,v]=id.split(':');S[k][v]=S[k][v]?0:1;if(!$('#brief').open)toast('Étape faite',p)}
-if(a==='skip')S.skip[id.replace(':','')]=M[nxt()].id;
-if(a==='done'){S.done[id]=S.done[id]?0:1;greet=false;if(S.done[id]){save();draw();undo=p;return openBrief(id)}}
-if(a==='here'||a==='sel'){const t=a==='sel'?$('#sel').value:id;M.forEach((m,i)=>S.done[m.id]=i<IX[t]?1:0);open.clear();greet=false;save();draw();undo=p;return openBrief(null)}
+if(a==='step'){const[k,v]=id.split(':');S[k][v]=S[k][v]?0:1;if(S[k][v]&&!$('#brief').open)toast('Étape faite',p)}
+if(a==='skip'){S.skip[id.replace(':','')]=M[nxt()].id;toast(b.textContent==='Plus tard'?'Remis à plus tard':'On laisse tomber',p)}
+const back=()=>{const o=JSON.parse(p);return{done:o.done,pick:o.pick,seen:o.seen}};
+if(a==='done'){S.done[id]=S.done[id]?0:1;greet=false;if(S.done[id]){save();draw();return openBrief(id,back())}}
+if(a==='here'||a==='sel'){const t=a==='sel'?$('#sel').value:id;M.forEach((m,i)=>S.done[m.id]=i<IX[t]?1:0);open.clear();greet=false;save();draw();return openBrief(null,a==='here'||a==='sel'?back():null)}
 if(a==='miss')S.miss[id]=S.miss[id]?0:1;
 if(a==='boost')S.boost[id]=S.boost[id]?0:1;
 if(a==='pad')S.pad=S.pad==='ps'?'xb':'ps';
 if(a==='inc'||a==='dec'){const m=G.flatMap(g=>g[1]).find(x=>x[0]===id)[2];S.cnt[id]=Math.min(m,Math.max(0,val(id,m)+(a==='inc'?1:-1)*step(m)))}
 save();draw();if($('#brief').open)brief()});
-$('#toast button').onclick=()=>{S=norm(JSON.parse(undo));$('#toast').hidden=true;save();draw()};
-document.addEventListener('toggle',e=>{if(e.target.dataset?.more)brief.more=e.target.open;const c=+e.target.dataset?.c;if(!c||!e.target.isConnected)return;if(e.target.open){open.add(c);open.delete(-c)}else{open.delete(c);open.add(-c)}},true);
+$('#toast button').onclick=()=>{const u=undo,n=S.note;S=norm(JSON.parse(u.s));if(!u.full)S.note=n;$('#toast').hidden=true;save();draw();if($('#brief').open)brief()};
+$('#brief').addEventListener('close',()=>{hush();$('#toast').hidden=true;draw()});
+document.addEventListener('toggle',e=>{if(!e.target.isConnected)return;const D=e.target.dataset||{},Q=D.d?dopen:D.l?bopen:null;if(Q){Q[e.target.open?'add':'delete'](D.d||D.l);return}const c=+e.target.dataset?.c;if(!c||!e.target.isConnected)return;if(e.target.open){open.add(c);open.delete(-c)}else{open.delete(c);open.add(-c)}},true);
 document.addEventListener('input',e=>{if(e.target.id==='note'){S.note=e.target.value;save()}});
 document.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k){const m=G.flatMap(g=>g[1]).find(x=>x[0]===k)[2];S.cnt[k]=Math.min(m,Math.max(0,Math.floor(Number(e.target.value)||0)));save();draw()}});
 
@@ -463,23 +511,21 @@ const QK=['J’ai 30 minutes, je fais quoi ?','Comment gagner de l’argent main
 $('#quick').innerHTML=QK.map((q,i)=>`<button type="button" data-q="${i}">${q}</button>`).join('');
 $('#quick').onclick=e=>{const i=e.target.dataset.q;if(i!=null)ask(QK[i])};
 const ctx=()=>{const i=nxt(),m=M[i],left=m?MISS.filter(x=>x.c===m.c&&!S.miss[x.id]&&i<=IX[x.u]).slice(0,8).map(x=>x.t):[];return`Tu es mon copilote sur GTA 6. Cherche sur le web, réponds en français, l’action d’abord puis des étapes courtes, sans spoiler la suite. Console : ${S.pad==='ps'?'PS5':'Xbox'}. ${m?`Chapitre ${m.c}, mission en cours : « ${m.t} »`:'Histoire terminée, je vise le 100 %'}. Pas encore fait : ${left.join(' ; ')||'rien d’urgent'}.${S.note?' Ma note : '+S.note.slice(0,400):''}`};
-function claude(q){if(!navigator.onLine){if($('#brief').open)$('#brief').close();toast('Pas de connexion : réessaie une fois en ligne',snap());return}const a=document.createElement('a');a.href=url(q);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+function claude(q){if(!navigator.onLine){toast('Pas de connexion : réessaie une fois en ligne');return}const a=document.createElement('a');a.href=url(q);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
 const url=q=>'https://claude.ai/new?q='+encodeURIComponent(ctx()+'\n\nMa question : '+q);
 function ask(q){const d=document.createElement('div');d.className='msg a';d.textContent=q;const a=document.createElement('a');a.href=url(q);a.target='_blank';a.rel='noopener';a.textContent=navigator.onLine?'Ouvrir la question dans Claude':'Hors ligne : ouvre ce lien une fois connecté';d.append(a);$('#log').prepend(d);if(navigator.onLine)a.click()}
 $('#f').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').value='';ask(q)};
 checkGreet();draw();
 navigator.storage?.persist?.().catch(()=>{});
 // Installation
-let ev=null;const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(!alone&&ios){$('#inst').hidden=false;$('#instBtn').hidden=true;$('#instTxt').textContent='Pour installer : dans Safari, touche Partager, puis « Sur l’écran d’accueil ».'}
+let ev=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#inst').hidden=false});
 addEventListener('appinstalled',()=>$('#inst').hidden=true);
 $('#instBtn').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('#inst').hidden=true};
 // Sauvegarde et transfert
 $('#exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='copilote-gta6-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 $('#impBtn').onclick=()=>$('#imp').click();
-$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.done!=='object')throw 0;const p=snap();S=norm(d);save();draw();toast('Progression restaurée',p)}catch{$('#save').textContent='Ce fichier n’est pas une sauvegarde du Copilote. Choisis un fichier créé avec « Exporter ».'}};
+$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.done!=='object')throw 0;const p=snap();S=norm(d);save();draw();toast('Progression restaurée',p,1)}catch{$('#save').textContent='Ce fichier n’est pas une sauvegarde du Copilote. Choisis un fichier créé avec « Exporter ».'}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script>
 
