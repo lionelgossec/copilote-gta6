@@ -4,79 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Assistant de jeu GTA 6 : il te guide étape par étape.">
-<meta name="theme-color" content="#006d7a">
+<meta name="theme-color" content="#a8133a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Copilote">
 <title>Copilote GTA 6</title>
 <style>
-@font-face{font-family:Righteous;font-weight:400;font-display:swap;src:url(fonts/righteous-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
 [hidden]{display:none!important}body{margin:0}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2027);--ink:light-dark(#10303a,#eaf6f5);--soft:light-dark(#4a6570,#a5c0c4);--line:light-dark(#cfdfe1,#24454e);--edge:light-dark(#6b8790,#7d9ba1);--fill:light-dark(#006d7a,#63cdd3);--sea:light-dark(#006d7a,#0d5560);--field:light-dark(#ffe9e2,#143640);--coral:light-dark(#c9303f,#ff8583);--btn:light-dark(#c9303f,#ff8583);--btnink:light-dark(#fff,#2a0a0e);--sun:#ffd54a;
---sky1:light-dark(#35b9c6,#0c2b45);--sky2:light-dark(#fff0c9,#a8485f);--orb:light-dark(#fff6d6,#ffd9a8);--wat1:light-dark(#0b98a6,#0f4c5e);--wat2:light-dark(#04707f,#08323f);--far:light-dark(#8fd3d2,#3c3f5e);--wall:light-dark(#ffb9a8,#8f5061);--wall2:light-dark(#f08d86,#6b3b50);--trim:light-dark(#fff8ec,#ffd9a8);--glass:light-dark(#1b8a97,#ffd76b);--palm:light-dark(#0c5a4f,#06262b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#150a1c;--ink:#fff3e6;--soft:#dcb6c8;--line:#52294a;--edge:#b07a98;--fill:#ffb020;--sea:#a8133a;--field:#301537;--coral:#ff9fb4;--btn:#ffb020;--btnink:#1d0b26;--sun:#ffd25e;--dusk:linear-gradient(#8d1c4e,#d3264f 45%,#ff8a2a)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scrollbar-color:var(--edge) transparent;accent-color:var(--fill);caret-color:var(--coral)}::selection{background:var(--sun);color:#10303a}a{text-underline-offset:3px}input[type=number]{font-variant-numeric:tabular-nums}svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:400;font-family:Righteous,Figtree,sans-serif;line-height:1.1;text-wrap:balance}
+html{scroll-padding-top:72px;scrollbar-color:var(--edge) transparent;accent-color:var(--fill);caret-color:var(--coral)}::selection{background:var(--sun);color:var(--btnink)}a{text-underline-offset:3px}input[type=number]{font-variant-numeric:tabular-nums}svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:400;font-family:Anton,Impact,sans-serif;line-height:1.16;text-transform:uppercase;text-wrap:balance}
 h2{font-size:28px}h3{font-size:20px}ul{padding:0;list-style:none}
 a{color:var(--coral)}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1160px;margin-inline:auto}
 button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--edge);background:none;font-weight:600;cursor:pointer}button:hover{background:var(--field)}button.go:hover{filter:brightness(1.08);background:var(--btn)}button:active{transform:translateY(1px)}
-button.go{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+button{min-height:44px;padding:8px 18px;border-radius:6px;border:2px solid var(--edge);background:none;font-weight:700;cursor:pointer}button:hover{background:var(--field)}button.go:hover{filter:brightness(1.08);background:var(--btn)}button:active{transform:translateY(1px)}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--btnink);font:400 18px/1.2 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--bg)}
-.hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:flex-end}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border:2px solid var(--edge);border-radius:6px;background:var(--bg)}
+.hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:center}
+.sc{position:absolute;inset:0 0 0 42%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}.sc svg{width:100%;height:100%;display:block}
 .hero .in{position:relative;width:100%}
-.next{position:relative;background:var(--bg);border-radius:20px;padding:22px;max-width:520px;display:grid;gap:12px}
-.next::after{content:"";position:absolute;right:-22px;top:44px;border:12px solid transparent;border-left-color:var(--bg)}
-.why{color:var(--coral);font-weight:600}
-dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#04181ecc}
+.next{position:relative;max-width:520px;display:grid;gap:12px}
+.why{color:var(--coral);font-weight:700}
+::placeholder{color:var(--soft);opacity:.85}dialog{border:2px solid var(--line);border-radius:12px;padding:0;background:var(--bg);color:var(--ink);width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#0a040edd}
 .dh{background:var(--sea);color:#fff;padding:22px}.db{padding:20px 22px;display:grid;gap:20px}.db h3{padding-bottom:8px}.db .it:last-child{padding-bottom:0}
 .df{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px))}
 .pl{counter-reset:p}.pl .it::before{counter-increment:p;content:counter(p);flex:none;width:36px;height:36px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-weight:700}.pl .cur::before{background:var(--btn);color:var(--btnink)}
-.next h1{font-size:clamp(32px,5vw,44px)}.next .ctx{color:var(--soft);margin-top:-4px}
+.next h1{font-size:clamp(36px,5vw,52px);line-height:1.1}.next .ctx{color:var(--soft);margin-top:-4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sea);padding-block:6px!important}
 nav .in{display:flex;gap:4px}
 nav button{flex:none;color:#fff;border:0;padding:8px 14px;display:flex;gap:8px;align-items:center}nav button:hover{background:#ffffff22}nav svg{width:22px;height:22px}
-nav button[aria-current=true]{background:var(--sun);color:#10303a}
+nav button[aria-current=true]{background:var(--btn);color:var(--btnink)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.hd{display:flex;gap:14px;align-items:center;padding-bottom:20px}.hd svg{flex:none;width:72px;height:72px;border-radius:50%;background:light-dark(#bfe9ea,#0f4c5e)}.hd h1{font-size:32px}
-.seg{display:flex;border:2px solid var(--edge);border-radius:24px;overflow:hidden;margin-bottom:28px;max-width:520px}.seg button{flex:1 1 auto;border:0;border-radius:0;padding:8px 6px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.hd{display:flex;gap:14px;align-items:center;padding-bottom:20px}.hd svg{flex:none;width:72px;height:72px;border-radius:50%;background:var(--dusk)}.hd h1{font-size:32px}
+.seg{display:flex;border:2px solid var(--edge);border-radius:8px;overflow:hidden;margin-bottom:28px;max-width:520px}.seg button{flex:1 1 auto;border:0;border-radius:0;padding:8px 6px}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
 summary{list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}summary>:first-child{flex:1}summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.2,.8,.2,1)}details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
 .it>details{flex:1;border:0}.it>details>summary{padding:0}.it>details .sm{display:block}.dd{display:grid;gap:6px;padding-top:6px}.dd .glo{background:var(--field);border-radius:12px;padding:8px 12px;font-size:14px}
-.save{background:var(--sun);color:#10303a;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600}.save svg{flex:none;width:28px;height:28px}
-.ln{border-top:2px solid var(--line)}.ln>summary{padding:16px 0}.ln>summary b{font-size:18px}.ln .it:first-child{border-top:0}.ln>ul{padding-bottom:10px}.ln h3{font:700 15px/1.4 Figtree,sans-serif;padding:10px 0 0!important}
+.save{background:var(--sun);color:var(--btnink);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:700}.save svg{flex:none;width:28px;height:28px}
+.ln{border-top:2px solid var(--line)}.ln>summary{padding:16px 0}.ln>summary b{font-size:18px}.ln .it:first-child{border-top:0}.ln>ul{padding-bottom:10px}.ln h3{font:700 15px/1.4 Barlow,sans-serif;padding:10px 0 0!important}
 .x{position:absolute;right:12px;top:12px;width:44px;padding:0;border:0;color:#fff;display:grid;place-items:center}.x:hover{background:#ffffff22}.x svg{width:24px;height:24px}
 .dh .lnk{border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:400;min-height:44px}.dh .lnk:hover{background:none}
-.dh{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}.dh .fl{width:84px;height:84px;border-radius:50%;background:#ffffff26}.dh h2{padding-right:44px;font-size:26px}
+.dh{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}.dh .fl{width:84px;height:84px;border-radius:50%;background:var(--dusk)}.dh h2{padding-right:44px;font-size:26px}
 .fe{position:absolute;top:-30px;width:12px;height:26px;border-radius:100% 0 100% 0;background:#ff9dba;opacity:0}
 @media(prefers-reduced-motion:no-preference){.party .fl{animation:hop .9s cubic-bezier(.16,1,.3,1)}.party .fe{animation:fall 1.7s cubic-bezier(.3,.6,.5,1) both}
 @keyframes hop{0%{transform:translateY(26px) rotate(-14deg)}45%{transform:translateY(-10px) rotate(9deg)}100%{transform:none}}@keyframes fall{0%{opacity:0;transform:rotate(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(24px,240px) rotate(300deg)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:236px;background:var(--trim)}.hero>svg{height:250px}.next{max-width:none}.next::after{right:auto;left:62%;top:-22px;border-color:transparent transparent var(--bg)}
-.hero.on{padding-top:134px}.hero.on>svg{height:148px}.hero.on .next::after{left:66%}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:356px}.sc{inset:0 0 auto;height:372px;-webkit-mask-image:none;mask-image:none}.next{max-width:none}
+.hero.on{padding-top:206px}.hero.on .sc{height:200px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.hero.on .sc svg{height:372px;margin-top:-146px}
 nav{position:fixed;inset:auto 0 0;top:auto;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}nav .in{justify-content:space-around}nav button{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:4px;border-radius:16px;justify-content:center;min-height:52px}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}}
 @media(min-width:761px){.hero.on{min-height:370px}}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:#0a2027}}:root[data-theme=dark] .hero{background:#0a2027}
 .sec{display:grid;gap:18px;align-content:start}.stackv{display:grid;gap:40px}
 .soft{color:var(--soft)}.sm{font-size:14px}
 .it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .it>div{flex:1}
-.ck{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;color:transparent}
+.ck{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:8px;font-size:20px;line-height:1;color:transparent}
 .ck svg{width:20px;height:20px;display:block;margin:auto}.ck[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--bg)}
 .it.ok b,.it.ok summary b{text-decoration:line-through;text-decoration-thickness:1px}
 .it.cur{background:var(--field);border-radius:14px;padding-inline:12px;border-color:transparent}
-.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--coral)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--coral)}
 details{border-top:2px solid var(--line)}summary{padding:14px 0;cursor:pointer;min-height:44px}
 summary h3{display:inline}
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--fill);border-radius:6px}
@@ -84,22 +79,29 @@ summary h3{display:inline}
 .ct{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .ct .row{flex-wrap:nowrap}.ct input{width:104px;text-align:center}.ct .row button{padding:0;width:44px;flex:none;font-size:20px}
 .full .bar i{background:var(--coral)}
-.big{font:400 56px/1 Righteous,sans-serif}
+.big{font:400 56px/1 Anton,Impact,sans-serif}
 .field{background:var(--field)}
-kbd{font:600 14px/1 Figtree,sans-serif;border:2px solid var(--line);border-radius:7px;padding:3px 7px;white-space:nowrap;display:inline-block;background:var(--bg)}
-.code{font-size:20px;letter-spacing:3px;font-weight:700;overflow-wrap:anywhere}
+kbd{font:700 14px/1 Barlow,sans-serif;border:2px solid var(--line);border-radius:7px;padding:3px 7px;white-space:nowrap;display:inline-block;background:var(--bg)}
+.code{color:var(--sun);font-size:20px;letter-spacing:3px;font-weight:700;overflow-wrap:anywhere}
 .lk{display:flex;flex-wrap:wrap;gap:0 18px}.lk button{border:0;padding:8px 0;border-radius:4px;color:var(--coral);font-size:15px}
 .msg{padding:14px 16px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
 .msg.u{background:var(--sea);color:#fff;justify-self:end}.msg.a{background:var(--field)}
 .msg a{display:block;margin-top:6px;font-size:14px}
 #log{display:grid;gap:12px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#10303a;color:#fff;border-radius:26px;padding:6px 8px 6px 20px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9}
-dialog #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}#toast button{border-color:#5b8590}#toast button:hover{background:#ffffff22}
+#toast{border:2px solid var(--edge);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#301537;color:#fff;border-radius:10px;padding:6px 8px 6px 20px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+dialog #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}#toast button{border-color:var(--edge)}#toast button:hover{background:#ffffff22}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="fl" viewBox="752 232 116 116"><path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 376c-46-26 6-66-8-106-10-26-42-22-46 4"/><path fill="#ff7fa6" d="M786 262c10-20 40-18 42 2 0 16-28 22-42 14z"/><path fill="#fff3dc" d="M788 264l-16 14 6 12 14-12z"/><path fill="#10303a" d="M772 278c-4 10-2 18 6 22 2-8 4-14 6-18z"/><circle cx="803" cy="264" r="3.4" fill="#10303a"/></symbol>
+<symbol id="fl" viewBox="758 192 110 110">
+<path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 312c-46-26 6-52-8-86-10-22-42-18-46 4"></path>
+<path fill="#ff7fa6" d="M786 226c10-20 40-18 42 2 0 16-28 22-42 14z"></path>
+<path fill="#d9416f" d="M845 300c-22-14-20-30-9-44 6 10 0 24 18 36z"></path>
+<path fill="#fff3dc" d="M788 228l-16 14 6 12 14-12z"></path><path fill="#12071a" d="M772 242c-4 10-2 18 6 22 2-8 4-14 6-18z"></path>
+<path fill="#12071a" d="M791 219h24l12-2v4l-12 3c-1 8-6 11-12 11-7 0-11-5-12-16z"></path><path fill="#ff8a2a" d="M795 222h9l-6 8c-2-2-3-5-3-8z"></path>
+<path fill="none" stroke="#ffd25e" stroke-width="5" stroke-dasharray="4 2" d="M822 276c8 12 22 14 32 4"></path><circle cx="838" cy="292" r="6" fill="#ffd25e"></circle>
+</symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-now" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
 <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></symbol>
@@ -107,29 +109,39 @@ dialog #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}#to
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 4v5h7V4M8 20v-6h8v6"/></symbol></defs></svg>
 <header class="hero band">
-<svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--wat1)"/><stop offset="1" stop-color="var(--wat2)"/></linearGradient><clipPath id="fc"><path d="M838 372c30-36 92-40 128-10 12 10 26 12 40 10-20 30-62 44-104 40-38-3-62-16-64-40z"/></clipPath></defs>
-<path fill="url(#s)" d="M0 0h1200v380H0z"/><circle cx="640" cy="215" r="78" fill="var(--orb)"/>
-<path fill="var(--far)" d="M0 330v-40h60v-46h54v30h48v-70h40v84h70v-32h52v40h66v-60h36v60h70v-26h60v36h90v-44h44v44h90v24z"/>
-<path fill="url(#w)" d="M0 328h1200v192H0z"/>
-<path fill="var(--orb)" opacity=".55" d="M560 342h160v5H560zm24 18h112v5H584zm-40 20h150v5H544zm56 22h84v5h-84z"/>
-<!-- hotel -->
-<g><path fill="var(--wall2)" d="M1090 130h110v260h-110z"/><path fill="var(--wall)" d="M900 176h64v-46h26V84h26V44h28v40h26v46h26v260H900z"/><path fill="var(--wall2)" d="M1030 44h14v40h26v46h26v260h-34V96z"/>
-<path fill="var(--trim)" d="M892 170h80v10h-80zM958 124h144v9H958zM984 78h92v8h-92zM1086 124h114v9h-114zM900 252h196v7H900zM900 322h196v7H900z"/>
-<path fill="var(--glass)" d="M914 196h40v36h-40zM914 270h40v36h-40zM976 150h22v82h-22zM1008 100h16v132h-16zM976 270h50v36h-50zM1112 152h30v40h-30zM1156 152h30v40h-30zM1112 218h30v40h-30zM1156 218h30v40h-30zM1112 284h30v40h-30zM1156 284h30v40h-30z"/></g>
-<path fill="var(--trim)" d="M760 392c120-24 300-22 440-14v142H700c0-60 20-116 60-128z"/><path fill="var(--sky2)" opacity=".7" d="M760 392c-40 12-60 68-60 128h70c0-60 40-104 150-124-60-6-120-10-160-4z"/>
-<!-- palm -->
-<path fill="none" stroke="var(--palm)" stroke-width="15" d="M1130 470c-8-120-22-210-64-300"/><g fill="var(--palm)"><path d="M1066 172c-50-52-120-46-150 4 50-26 100-22 150-4z"/><path d="M1066 172c-64-14-118 22-122 84 34-46 72-70 122-84z"/><path d="M1066 172c4-66 60-100 118-78-48 6-88 34-118 78z"/><path d="M1066 172c60-24 116 6 128 66-36-42-76-62-128-66z"/><path d="M1066 172c-34-52-20-110 24-140-8 48-10 92-24 140z"/><path d="M1066 172c34 30 40 80 14 124-2-48-4-84-14-124z"/></g>
-<!-- flamingo -->
-<ellipse cx="905" cy="492" rx="74" ry="8" fill="var(--wat2)" opacity=".25"/>
-<g fill="none" stroke="#d8436f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M896 404v86M922 402l22 34-30 22"/></g>
-<path fill="#ff7fa6" d="M838 372c30-36 92-40 128-10 12 10 26 12 40 10-20 30-62 44-104 40-38-3-62-16-64-40z"/><path clip-path="url(#fc)" fill="#e2527f" d="M850 392c50 14 110 4 160-24v60H840z"/>
-<path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 376c-46-26 6-66-8-106-10-26-42-22-46 4"/><path fill="#ff7fa6" d="M786 262c10-20 40-18 42 2 0 16-28 22-42 14z"/><path fill="#fff3dc" d="M788 264l-16 14 6 12 14-12z"/><path fill="#10303a" d="M772 278c-4 10-2 18 6 22 2-8 4-14 6-18z"/><circle cx="803" cy="264" r="3.4" fill="#10303a"/>
-</svg>
+<div class="sc"><svg viewBox="0 0 390 372" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1145"></stop><stop offset="0.55" stop-color="#d3264f"></stop><stop offset="1" stop-color="#ff8a2a"></stop></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1c45"></stop><stop offset="1" stop-color="#150a1c"></stop></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h390v222H0z"></path>
+<circle cx="122" cy="196" r="74" fill="#ffd25e"></circle>
+<path fill="#a01c4d" d="M0 222v-30h26v-34h22v20h20v-52h16v-14h6v14h16v66h24v-40h28v70zM236 222v-46h20v-30h26v18h18v-60h22v-16h5v16h15v54h22v-24h26v88z"></path>
+<path fill="#5c1640" d="M0 222v-14h40v-20h28v14h34v20zM262 222v-22h34v12h30v-26h30v20h34v16z"></path>
+<path fill="url(#sea)" d="M0 220h390v152H0z"></path>
+<path fill="#ffd25e" d="M66 230h112v4H66zM88 242h74v4H88zM72 254h92v3H72zM100 266h44v3h-44z"></path>
+<path fill="#1d0b26" d="M352 0c-6 34-4 74 6 128 4 24 6 60 4 92h18c2-40-2-74-8-104-8-44-10-82-4-116z"></path>
+<path fill="#1d0b26" d="M360 18C322-6 282 2 262 40c30-20 66-26 98-14C330 30 306 52 304 92c18-34 40-54 62-58 14 14 20 40 16 72 16-26 16-58 4-78l14-16V0h-40z"></path>
+<path fill="#ffe9cf" opacity="0.9" d="M4 330c40-26 84-34 128-32l-30 14c-34 2-66 8-98 18zM30 350c40-20 80-26 120-22l-40 14c-28 0-54 2-80 8z"></path>
+<g transform="translate(-612 -40) scale(1.02)">
+<path fill="none" stroke="#ff7fa6" stroke-width="17" stroke-linecap="round" d="M850 312c-46-26 6-52-8-86-10-22-42-18-46 4"></path>
+<path fill="#ff7fa6" d="M786 226c10-20 40-18 42 2 0 16-28 22-42 14z"></path>
+<path fill="#d9416f" d="M845 300c-22-14-20-30-9-44 6 10 0 24 18 36z"></path>
+<path fill="#fff3dc" d="M788 228l-16 14 6 12 14-12z"></path><path fill="#12071a" d="M772 242c-4 10-2 18 6 22 2-8 4-14 6-18z"></path>
+<path fill="#12071a" d="M791 219h24l12-2v4l-12 3c-1 8-6 11-12 11-7 0-11-5-12-16z"></path><path fill="#ff8a2a" d="M795 222h9l-6 8c-2-2-3-5-3-8z"></path>
+<path fill="none" stroke="#ffd25e" stroke-width="5" stroke-dasharray="4 2" d="M822 276c8 12 22 14 32 4"></path><circle cx="838" cy="292" r="6" fill="#ffd25e"></circle>
+</g><path fill="#12071a" d="M96 296c60 6 142 4 270-34-8 34-44 60-96 66-60 6-126 2-156-10z"></path>
+<path fill="#f0274f" d="M102 304c70 8 150 4 258-26-3 8-7 14-12 20-86 26-170 28-236 18z"></path>
+<path fill="#2a1233" d="M222 284l22-30 44-4 10 24z"></path><path fill="#ff9a52" d="M230 280l18-22 34-3 6 15z"></path>
+<path fill="#e8dcc4" d="M122 268l42 2-2 28-42-3z"></path><path fill="#c9b894" d="M130 246l38 2-2 23-38-2z"></path><path fill="#e8dcc4" d="M168 272l34 0 0 25-36 1z"></path>
+<path fill="none" stroke="#8c3b2a" stroke-width="3" d="M121 281l42 3M142 268l-1 28M130 257l37 2M168 284h34M185 272v25"></path>
+
+<path fill="#150a1c" d="M0 372v-14c70 10 120-6 190-2 70 4 130 12 200-6v22z"></path>
+</svg></div>
 <div class="in"><div class="next" id="next"></div></div></header>
 <div class="band field" id="inst" hidden style="padding-block:12px"><div class="in row"><p id="instTxt" style="flex:1 1 220px"><b>Installe le Copilote</b> pour l’ouvrir en plein écran, même hors ligne.</p><button class="go" id="instBtn">Installer</button></div></div>
 <nav class="band" aria-label="Rubriques"><div class="in" id="tabs"></div></nav>
-<main class="band"><div class="in" id="head"></div><div class="in" id="ask" style="padding-bottom:44px" hidden><div class="sec"><h2>Demande à ton copilote</h2><p class="soft" id="askInfo">Ta question s’ouvre dans Claude avec ta mission en cours déjà indiquée. Il faut une connexion internet.</p><div class="row" id="quick"></div><div id="log" aria-live="polite"></div><form id="f" class="sec"><label for="q"><b>Ta question</b></label><textarea id="q" rows="3" placeholder="Ex. : comment semer la police avec 3 étoiles ?"></textarea><div class="row"><button class="go" id="send">Demander à Claude</button></div></form></div></div><div class="in" id="view"></div>
+<main class="band"><div class="in" id="head"></div><div class="in" id="ask" style="padding-bottom:44px" hidden><div class="sec"><h2>Appelle ton contact</h2><p class="soft" id="askInfo">Ta question s’ouvre dans Claude avec ta mission en cours déjà indiquée. Il faut une connexion internet.</p><div class="row" id="quick"></div><div id="log" aria-live="polite"></div><form id="f" class="sec"><label for="q"><b>Ta question</b></label><textarea id="q" rows="3" placeholder="Ex. : comment semer la police avec 3 étoiles ?"></textarea><div class="row"><button class="go" id="send">Demander à Claude</button></div></form></div></div><div class="in" id="view"></div>
 </main>
 <footer class="band field"><div class="in sec sm"><p id="save">Progression gardée sur cet appareil. Pour changer d’appareil, exporte-la puis importe-la.</p><div class="row"><button id="exp">Exporter</button><button id="impBtn">Importer</button><input type="file" id="imp" accept=".json,application/json" hidden></div><p>Guide de fan non officiel, sans lien avec Rockstar Games. Infos relevées le 26 décembre 2026 ; les points marqués « à confirmer » ne font pas l’unanimité entre les guides.</p><p>Sources : <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/">PC Gamer (missions)</a>, <a href="https://game-checklists.com/gta6/guides/missables/">Game Checklists (ratables)</a>, <a href="https://heistatlas.com/en/database/systems/100-percent/">HeistAtlas</a> et <a href="https://gta6.university/guides/gta-6-100-percent-completion/">GTA6 University (100 %)</a>, <a href="https://www.jeuxvideo.com/news/2117449/gta-6-les-50-trucs-que-j-aurais-aime-savoir-avant-de-debuter-ma-partie.htm">jeuxvideo.com</a>, <a href="https://www.journaldugeek.com/dossier/bloque-dans-gta-6-tous-nos-guides-astuces-et-secrets-reunis-au-meme-endroit">Journal du Geek</a>, <a href="https://www.palais-des-goodies.fr/blog/gta-6/guide-gta-6-astuces.html">Palais des Goodies</a>, <a href="https://www.keengamer.com/articles/guides/gta-6-all-easter-eggs-secrets-and-locations/">KeenGamer (secrets)</a>, <a href="https://retrogems.fr/en/gta-6-rarest-cars-locations-guide/">RetroGems</a> et <a href="https://lootmapped.com/gta-6/cars/free-cars/">LootMapped (voitures)</a>, <a href="https://gta6fg.com/best-things-to-do/">GTA6FG (activités)</a>.</p></div></footer>
 <dialog id="brief" aria-labelledby="bt"><div id="bc"></div></dialog>
@@ -364,7 +376,7 @@ iguane|sec|3||Des tireurs sur la route|Entre Port Gellhorn, Hamlet et Vice City.
 phare|sec|3||Le phare de St. Lucia|Little Hardin Island. Vas-y la nuit.|Un vaisseau fantôme et le couteau maudit|`.split('\n').map(l=>{const[id,cat,c,from,t,h,g,b]=l.split('|');return{id,cat,c:+c,from,t,h,g,b}});
 const CAT={cash:'Argent et armes',car:'Véhicules',sec:'Secrets et délires'};
 const CODES=[['250 000 $','↑→↓←↑←↓→','Finir l’histoire'],['Concentration illimitée','↓↑↑↓↑↓↑↓↑→','Finir l’histoire'],['Gilet pare-balles','↓↑←↑↑↑↑↑↓↓','100 séances de sport'],['Munitions au maximum','↓↑→↓←←↑↑↓←','25 médailles de bronze au tir'],['Munitions infinies','↓↑→↓←←↑↓↓↓','25 médailles d’argent au tir'],['Sans rechargement','↓↑→↓←←↑↓↓↑','25 médailles d’or au tir'],['Force d’impact','↓↑←←→↓↓↑↓','Finir l’histoire'],['Ballons explosifs','↓↑←←→↓↓↑→','20 ennemis touchés par explosion'],['Bouteilles explosives','↓↑←←→↓↓↑←','100 cocktails Molotov'],['Véhicules béliers','↓↑←←→↓←↑↓','25 ennemis éliminés en véhicule'],['Plus d’étoiles','←↓→↓↑→↑','Semer 50 fois 3 étoiles'],['Pression policière en hausse','←↓→↓↑↓↑','Semer 25 fois 3 étoiles'],['Ivresse','↑←→↑↑←→↑←→','2 500 $ d’alcool'],['Changer la météo','↓→↑↓→↑→','Finir l’histoire'],['Avancer l’heure','↓→↑↓→↑↑','10 montres de collection'],['Citadine Boomazoom','←↑→↓←←↑←','5 défis shopping']];
-const TABS=[['now','Copilote'],['game','Mon jeu'],['help','Aide']];
+const TABS=[['now','Le plan'],['game','Mon dossier'],['help','Tuyaux']];
 
 const $=s=>document.querySelector(s),blank=()=>({start:0,t:0,skip:{},fun:{},nofun:{},seen:{},pick:{},plan:{},done:{},miss:{},boost:{},cnt:{},pad:'ps',note:''});
 let S=blank(),tab='now',open=new Set(),shown=new Set(),sub='cmd',gsub='mis',hsub='ask',undo,bUndo=null;
@@ -416,20 +428,20 @@ const during=m=>m?MISS.filter(x=>x.k==='p'&&x.u===m.id&&!S.miss[x.id]):[];
 const saveTip=m=>m&&NORET.has(m.id)?'Fais une sauvegarde manuelle à part. Après cette mission, pas de retour en arrière.':'';
 const saveBox=m=>saveTip(m)?`<div class="save">${ic('i-save')}<p>${saveTip(m)}</p></div>`:'';
 function card(){const i=nxt(),m=M[i],B=(a,t,go,id)=>`<button ${go?'class="go"':''} data-a="${a}" ${id?`data-id="${id}"`:''}>${t}</button>`,W=(ctx,h,p,b,x='')=>`<h1>${h}</h1>${ctx?`<p class="ctx">${ctx}</p>`:''}${p}<div class="row">${b}</div>${x}`;
-if(!started()){if(!pick)return W('','Salut ! Tu en es où ?','<p>Dis-le-moi et je te guide, une étape à la fois.</p>',B('begin','Je commence le jeu',1)+B('pick','J’ai déjà commencé',0,'9'));
+if(!started()){if(!pick)return W('','Salut, associé. T’en es où ?','<p>Dis-le-moi et je te guide, une étape à la fois.</p>',B('begin','Je commence le jeu',1)+B('pick','J’ai déjà commencé',0,'9'));
 if(pick===9)return W('','Quel chapitre ?','<p>Je ne te montre que les missions de celui-là.</p>',CH.map((_,k)=>B('pick','Chapitre '+(k+1),0,''+(k+1))).join(''));
 return W('','Quelle mission dois-tu faire ?',`<label for="sel">Ta prochaine mission</label><select id="sel">${M.filter(x=>x.c===pick).map(x=>`<option value="${x.id}">${x.n}. ${x.t}</option>`).join('')}</select>`,B('sel','C’est celle-là',1)+B('pick','Autre chapitre',0,'9'))}
 if(!m){const c=G.flatMap(g=>g[1]).filter(x=>val(x[0],x[2])<x[2]).sort((a,b)=>val(b[0],b[2])/b[2]-val(a[0],a[2])/a[2])[0];return W('','Histoire terminée !',c?`<p>Prochain objectif, le plus proche du but : <b>${c[1]}</b>, ${fmt(val(c[0],c[2]))} sur ${fmt(c[2])}.</p>`:'<p>Et le 100 % aussi. Chapeau.</p>',B('tab','Suivre le 100 %',1,'cent'))}
 if(greet)return W('Te revoilà ! C’était ta mission en cours.',`Tu as fini « ${m.t} » ?`,`${S.note?'<p>Tu avais noté : <span id="gn"></span></p>':''}`,B('done','Oui, finie',1,m.id)+B('nog','Pas encore'));
 const l=todo(),tot=steps(1).length,x=l[0];
-if(x)return W(`Encore ${l.length} chose${l.length>1?'s':''} avant « ${m.t} »`,x.t,`<p>${x.h}</p><p class="why">${x.why}</p><p class="soft">À la clé : ${x.g}.${x.q?' Info à confirmer.':''}</p>${glo(x.h+x.g)}`,B('step','C’est fait',1,x.map+':'+x.id)+B('skip',x.hot?'Tant pis, j’avance':'Plus tard',0,x.map+':'+x.id)+B('how','Comment faire ?',0,x.map+':'+x.id));
+if(x)return W(`Encore ${l.length} coup${l.length>1?'s':''} à faire avant « ${m.t} »`,x.t,`<p>${x.h}</p><p class="why">${x.why}</p><p class="soft">À la clé : ${x.g}.${x.q?' Info à confirmer.':''}</p>${glo(x.h+x.g)}`,B('step','C’est réglé',1,x.map+':'+x.id)+B('skip',x.hot?'Tant pis':'Plus tard',0,x.map+':'+x.id)+B('how','Comment faire ?',0,x.map+':'+x.id));
 const d=during(m),sv=saveTip(m);
 return W(`Chapitre ${m.c} · mission ${m.n}`,`Lance « ${m.t} »`,`<p>${m.d}</p>${saveBox(m)}${d.length?`<p class="why">Pendant la mission, pense à :</p><ul>${d.map(x=>`<li><b>${x.t}</b>. ${x.h}</li>`).join('')}</ul>`:''}`,B('done','Mission finie',1,m.id)+B('stuck','Je suis bloqué'))}
 function hero(){$('.hero').classList.toggle('on',!!started());$('.hero').hidden=tab!=='now';$('#next').innerHTML=card();const g=$('#gn');if(g)g.textContent=greet?S.note:'';if(canSay()&&started()&&M[nxt()])$('#next .row').insertAdjacentHTML('beforeend','<button data-a="say">Écouter</button>')}
 const row=(x,sub)=>item('s-'+x.id,ck('step',x.map+':'+x.id,S[x.map][x.id],'Fait : '+x.t),S[x.map][x.id],x.t,sub,`<p>${x.h}</p><p class="sm soft">À la clé : ${x.g}.</p>${glo(x.h+x.g)}<div class="lk"><button data-a="how" data-id="miss:${x.id}">Comment faire ?</button></div>`);
 // Brief : trois lignes, le détail au toucher
 let briefIds=null;
-const WOW=['Pliée, bien joué.','Propre. Ou presque.','Encore une de moins.','La police ne s’en remet pas.','T’es chaud, on continue.','Facile, non ?'];
+const WOW=['Propre et sans témoin.','Du boulot de pro.','Encore une affaire réglée.','La police cherche encore.','L’argent rentre, on continue.','Personne n’a rien vu.'];
 const list=a=>a.slice(0,3).map(x=>x.t).join(', ')+(a.length>3?'…':'');
 function brief(){const d=$('#brief'),m=M[nxt()],prev=briefFor&&M[IX[briefFor]];if(!briefIds)briefIds={s:steps().map(x=>x.id),f:prev?MISS.filter(x=>x.k==='p'&&x.u===prev.id&&!S.miss[x.id]).map(x=>x.id):[]};
 const by=id=>{const x=MISS.find(x=>x.id===id);return{map:'miss',id,t:x.t,h:x.h,g:x.g,u:x.u,hot:m&&left(x)===0}};
@@ -440,7 +452,7 @@ if(L.length)out.push(line('av',A?pl(A,'chose disparaît','choses disparaissent')
 if(f.length+w.length)out.push(line('pe',w.length?pl(w.length,'chose','choses')+' à guetter dans « '+m.t+' »':'Tu as pensé à ça ?',list(w.length?w:f),(f.length?`<h3>Tu l’as fait dans « ${prev.t} » ?</h3>${ul(f.map(x=>row(x,'')))}`:'')+(w.length?`<h3>À guetter dans « ${m.t} »</h3>${ul(w.map(x=>item('w-'+x.id,'',0,x.t,'',`<p>${x.h}</p><p class="sm soft">À la clé : ${x.g}.</p>`)))}`:'')));
 if(fu.length)out.push(line('fu',pl(fu.length,'truc fun à tenter','trucs fun à tenter'),list(fu),ul(fu.map(funRow))));
 const c=$('#bc'),top=d.scrollTop,ae=document.activeElement,fa=ae?.dataset?.a,fi=ae?.dataset?.id;
-c.innerHTML=`<div class="dh ${brief.party?'party':''}">${brief.party?[8,22,37,52,66,80,92].map((x,i)=>`<i class="fe" style="left:${x}%;animation-delay:${i*37%5*.09}s"></i>`).join(''):''}${FL}<div><h2 id="bt">${prev?WOW[IX[prev.id]%WOW.length]:'Voilà où tu en es.'}</h2><p style="padding-top:6px">${prev?`« ${prev.t} », c’est fait. `:''}${m?`La suite : « ${m.t} ».`:'Tu as fini l’histoire ! Place au 100 %.'}</p>${bUndo?`<button class="lnk" data-a="unbrief">${prev?'En fait, je ne l’ai pas finie':'Ce n’est pas la bonne mission'}</button>`:''}</div><button class="x" data-a="x" aria-label="Fermer">${ic('i-x')}</button></div><div class="db">${saveBox(m)}<div>${out.join('')}</div></div><div class="df row"><button class="go" data-a="shut">${m&&A+Z?'Guide-moi':'C’est parti'}</button>${canSay()&&m?'<button data-a="sayb">Écouter</button>':''}</div>`;
+c.innerHTML=`<div class="dh ${brief.party?'party':''}">${brief.party?[8,22,37,52,66,80,92].map((x,i)=>`<i class="fe" style="left:${x}%;animation-delay:${i*37%5*.09}s"></i>`).join(''):''}${FL}<div><h2 id="bt">${prev?WOW[IX[prev.id]%WOW.length]:'Voilà où tu en es.'}</h2><p style="padding-top:6px">${prev?`« ${prev.t} », c’est fait. `:''}${m?`La suite : « ${m.t} ».`:'Tu as fini l’histoire ! Place au 100 %.'}</p>${bUndo?`<button class="lnk" data-a="unbrief">${prev?'En fait, je ne l’ai pas finie':'Ce n’est pas la bonne mission'}</button>`:''}</div><button class="x" data-a="x" aria-label="Fermer">${ic('i-x')}</button></div><div class="db">${saveBox(m)}<div>${out.join('')}</div></div><div class="df row"><button class="go" data-a="shut">${m&&A+Z?'Guide-moi':'On y va'}</button>${canSay()&&m?'<button data-a="sayb">Écouter</button>':''}</div>`;
 if(!d.open){d.showModal();d.scrollTop=0;c.querySelector('[data-a=shut]').focus({preventScroll:true})}else{d.scrollTop=top;if(fa)[...c.querySelectorAll(`[data-a="${fa}"]`)].find(x=>x.dataset.id===fi)?.focus({preventScroll:true})}brief.party=false}
 function openBrief(id,back){briefFor=id;bUndo=back||null;briefIds=null;bopen.clear();dopen.clear();brief.party=!!id;$('#toast').hidden=true;brief()}
 const speech=()=>{const m=M[nxt()],l=todo();return m?(l.length?`Avant de lancer ${m.t}, ${l.length>1?l.length+' choses':'une chose'} à faire. `+l.slice(0,4).map(x=>`${x.t}. ${x.h}`).join(' ')+(l[0].hot?' Après, ce sera trop tard.':''):`Tu peux lancer ${m.t}. ${m.d}`)+' '+during(m).map(x=>`Pendant la mission : ${x.t}. ${x.h}`).join(' ')+' '+saveTip(m)+' Et pour le fun : '+funs().filter(f=>!S.fun[f.id]).map(f=>f.t+'. '+f.h).join(' '):''};
@@ -448,9 +460,9 @@ const speech=()=>{const m=M[nxt()],l=todo();return m?(l.length?`Avant de lancer 
 const synth=window.speechSynthesis;const canSay=()=>!!synth;const hush=()=>synth?.cancel();const say=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=synth.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;synth.speak(u)};
 // fin voix
 const V={
-now(){const m=M[nxt()];if(!started())return`<div class="sec"><h2>Comment je t’accompagne</h2><ul class="pl"><li class="it"><div><b>Je te dis quoi faire maintenant</b><p>Une seule chose à la fois, avec le lieu et la raison.</p></div></li><li class="it"><div><b>Tu valides ta mission</b><p>Je t’ouvre un brief : ce qui va disparaître, et trois trucs fun à faire avant la suivante.</p></div></li><li class="it"><div><b>Tu bloques ?</b><p>J’ouvre Claude avec ta mission déjà indiquée, sans te gâcher la suite.</p></div></li></ul></div>`;
-const l=m?todo():[],hot=l.filter(x=>x.hot),soon=l.filter(x=>!x.hot);return`<div class="two"><section class="sec"><h2>${m?'Ton plan':'Et maintenant ?'}</h2>${m?`${hot.length?`<div><p class="why">Dernière chance avant « ${m.t} »</p><ul>${hot.map(x=>row(x,'')).join('')}</ul></div>`:''}${soon.length?`<div><p><b>${hot.length?'Ça peut attendre un peu':'Tant que tu y es'}</b></p><ul>${soon.map(x=>row(x,'Avant « '+M[IX[x.u]].t+' »')).join('')}</ul></div>`:''}${l.length?'':`<p>Rien à faire avant « ${m.t} ». Lance-la, puis valide-la ici : je te ferai le brief suivant.</p>`}<div class="row">${l.length>1?'<button data-a="alldone">Tout est fait</button><button data-a="allskip">Tant pis pour le reste</button>':''}<button data-a="brief">Revoir le brief</button></div>`:'<p>Les codes de triche sont débloqués et le 100 % t’attend.</p>'}</section>
-<section class="sec"><h2>Envie d’une pause ?</h2><ul>${funs().map(funRow).join('')||'<li>Tu as tout fait pour l’instant. Avance un peu, j’en aurai d’autres.</li>'}</ul>${setAside()}
+now(){const m=M[nxt()];if(!started())return`<div class="sec"><h2>Comment on bosse ensemble</h2><ul class="pl"><li class="it"><div><b>Je te dis quoi faire maintenant</b><p>Une seule chose à la fois, avec le lieu et la raison.</p></div></li><li class="it"><div><b>Tu valides ta mission</b><p>Je t’ouvre un brief : ce qui va disparaître, et trois trucs fun à faire avant la suivante.</p></div></li><li class="it"><div><b>Tu bloques ?</b><p>J’ouvre Claude avec ta mission déjà indiquée, sans te gâcher la suite.</p></div></li></ul></div>`;
+const l=m?todo():[],hot=l.filter(x=>x.hot),soon=l.filter(x=>!x.hot);return`<div class="two"><section class="sec"><h2>${m?'Les coups à faire':'Et maintenant ?'}</h2>${m?`${hot.length?`<div><p class="why">Dernière chance avant « ${m.t} »</p><ul>${hot.map(x=>row(x,'')).join('')}</ul></div>`:''}${soon.length?`<div><p><b>${hot.length?'Ça peut attendre un peu':'Tant que tu y es'}</b></p><ul>${soon.map(x=>row(x,'Avant « '+M[IX[x.u]].t+' »')).join('')}</ul></div>`:''}${l.length?'':`<p>Rien à faire avant « ${m.t} ». Lance-la, puis valide-la ici : je te ferai le brief suivant.</p>`}<div class="row">${l.length>1?'<button data-a="alldone">Tout est réglé</button><button data-a="allskip">Tant pis pour le reste</button>':''}<button data-a="brief">Revoir le brief</button></div>`:'<p>Les codes de triche sont débloqués et le 100 % t’attend.</p>'}</section>
+<section class="sec"><h2>Petits extras</h2><ul>${funs().map(funRow).join('')||'<li>Tu as tout fait pour l’instant. Avance un peu, j’en aurai d’autres.</li>'}</ul>${setAside()}
 <label for="note"><b>Note pour la prochaine fois</b></label><textarea id="note" rows="3" placeholder="Ex. : voiture garée à Hamlet, 12 000 $ à déposer"></textarea><p class="sm soft">Je te la rappelle à ton retour.</p></section></div>`},
 mis(){const i=nxt(),cc=M[i]?.c||5;return`<div class="sec"><h2>Missions de l’histoire</h2>${CH.map((t,k)=>{const c=k+1,a=M.filter(m=>m.c===c),d=a.filter(m=>S.done[m.id]).length,hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}${hid?'':' : '+t}</h3><span class="soft">${d} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher les ${a.length} missions (spoilers)</button></div>`:(()=>{const R=m=>`<li class="it ${S.done[m.id]?'ok':''} ${M[i]===m?'cur':''}">${ck('done',m.id,S.done[m.id],'Faite : '+m.t)}<div><b>${m.n}. ${m.t}</b><p class="soft">${m.d}</p>${M[i]===m?'<span class="tag">Tu es ici</span>':`<div class="lk"><button data-a="here" data-id="${m.id}">J’en suis ici</button></div>`}</div></li>`,F=c===cc?a.filter(m=>S.done[m.id]):[],O=a.filter(m=>!F.includes(m));return(F.length?`<details data-d="done" style="border-top:1px solid var(--line)" ${dopen.has('done')?'open':''}><summary><span class="soft">${F.length} mission${F.length>1?'s':''} déjà faite${F.length>1?'s':''}</span></summary><ul>${F.map(R).join('')}</ul></details>`:'')+`<ul>${O.map(R).join('')}</ul>`})()}</details>`}).join('')}</div>`},
 miss(){const cc=M[nxt()]?.c||5;return`<div class="sec"><h2>Ce qui se perd si tu avances</h2><p class="soft">Garde une sauvegarde manuelle à part avant chaque fin de chapitre : on ne peut pas revenir en arrière autrement.</p>${CH.map((_,k)=>{const c=k+1,a=MISS.filter(m=>m.c===c).sort((x,y)=>(nxt()>IX[x.u])-(nxt()>IX[y.u])||IX[x.u]-IX[y.u]),hid=c>cc&&!shown.has(c);return`<details data-c="${c}" ${open.has(c)||(c===cc&&!open.has(-c))?'open':''}><summary><h3>Chapitre ${c}</h3><span class="soft">${a.filter(m=>S.miss[m.id]).length} / ${a.length}</span></summary>${hid?`<div class="row" style="padding-bottom:16px"><button data-a="show" data-id="${c}">Afficher (spoilers)</button></div>`:`<ul class="cols">${a.map(missRow).join('')}</ul>`}</details>`}).join('')}<p><a href="https://game-checklists.com/gta6/guides/missables/">Liste complète avec les codes de garage (en anglais)</a></p></div>`},
@@ -462,9 +474,9 @@ cash:()=>`<h2>7 lieux sans ennemis</h2><ul class="cols">${SPOTS.map(([t,d,g])=>`
 boost:()=>`<h2>8 bonus à vie</h2><p class="soft">Ces missions cachées augmentent tes jauges pour toujours. Coche celles que tu as.</p><ul class="cols">${BOOST.map(([k,t,g,d])=>`<li class="it ${S.boost[k]?'ok':''}">${ck('boost',k,S.boost[k],'Obtenu : '+t)}<div><b>${t}</b><p>${d}</p><p class="tag">${g}</p></div></li>`).join('')}</ul>`,
 code:()=>`<h2>Codes de triche</h2><p><b>Ils ne marchent qu’après les 91 missions.</b> Un code coupe les trophées et les sauvegardes pour toute la session : sauvegarde avant, puis recharge ta partie.</p><p>Sors le téléphone, ${key('maintiens {L1} et appuie sur {R1}')}, puis tape la suite à la croix.</p><ul class="cols">${CODES.map(([t,c,d])=>`<li class="it"><div><b>${t}</b><p class="code">${c}</p><p class="sm soft">À débloquer : ${d}</p></div></li>`).join('')}</ul><p><a href="https://www.palais-des-goodies.fr/blog/gta-6/gta-6-codes-de-triche-liste-complete-61-codes.html">Les 61 codes, dont ceux encore à confirmer</a></p>`}[sub]()}</div>`}};
 const seg=(a,cur,L)=>`<div class="seg">${L.map(([k,t])=>`<button data-a="${a}" data-id="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>`;
-const mood=()=>{const n=nd();return n===M.length?'Histoire bouclée. Reste le 100 %.':n<1?'Page blanche. On écrit ça ensemble.':`${n} mission${n>1?'s':''} bouclée${n>1?'s':''}, ${M.length-n} à venir. ${n<30?'Bon début.':n<65?'On tient le rythme.':'La fin approche.'}`};
+const mood=()=>{const n=nd();return n===M.length?'Histoire bouclée. Reste le 100 %.':n<1?'Casier vierge. Ça ne va pas durer.':`${n} mission${n>1?'s':''} bouclée${n>1?'s':''}, ${M.length-n} à venir. ${n<30?'Les affaires démarrent.':n<65?'Ça tourne bien.':'Le gros coup approche.'}`};
 V.game=()=>V[gsub]();V.help=()=>hsub==='tips'?V.tips():'';
-const HEAD={now:()=>'',game:()=>`<div class="hd">${FL}<div><h1>Mon jeu</h1><p class="soft">${mood()}</p></div></div>`+seg('tab',gsub,[['mis','Missions'],['miss','À ne pas rater'],['cent','100 %']]),help:()=>`<div class="hd">${FL}<div><h1>Aide</h1><p class="soft">Une question, une commande, un code ? C’est ici.</p></div></div>`+seg('hsub',hsub,[['ask','Demander'],['tips','Guides']])};
+const HEAD={now:()=>'',game:()=>`<div class="hd">${FL}<div><h1>Mon dossier</h1><p class="soft">${mood()}</p></div></div>`+seg('tab',gsub,[['mis','Missions'],['miss','À ne pas rater'],['cent','100 %']]),help:()=>`<div class="hd">${FL}<div><h1>Tuyaux</h1><p class="soft">Une question, une commande, un code ? C’est ici.</p></div></div>`+seg('hsub',hsub,[['ask','Demander'],['tips','Guides']])};
 function draw(){hero();$('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-id="${k}" aria-current="${k===tab}">${ic('i-'+k)}${t}</button>`).join('');const f=document.activeElement,fid=f?.dataset?.id,fa=f?.dataset?.a;$('#head').innerHTML=HEAD[tab]();$('#ask').hidden=tab!=='help'||hsub!=='ask';$('#view').innerHTML=V[tab]();const n=$('#note');if(n)n.value=S.note;if(fa&&f&&!f.isConnected)[...document.querySelectorAll(`main [data-a="${fa}"],nav [data-a="${fa}"],#next [data-a="${fa}"]`)].find(x=>x.dataset.id===fid)?.focus({preventScroll:true})}
 function go(t){hush();const same=tab===t;if(['mis','miss','cent'].includes(t)){gsub=t;t='game'}tab=t;draw();if(!same)scrollTo({top:0})}
 const step=m=>m>=100000?10000:1;
@@ -526,7 +538,7 @@ $('#instBtn').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev
 $('#exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='copilote-gta6-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 $('#impBtn').onclick=()=>$('#imp').click();
 $('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.done!=='object')throw 0;const p=snap();S=norm(d);save();draw();toast('Progression restaurée',p,1)}catch{$('#save').textContent='Ce fichier n’est pas une sauvegarde du Copilote. Choisis un fichier créé avec « Exporter ».'}};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 }</script>
 
 </body>
