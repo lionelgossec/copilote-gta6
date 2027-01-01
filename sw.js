@@ -1,5 +1,5 @@
 // Change ce numéro à chaque mise à jour des fichiers.
-const V='copilote-gta6-v8';
+const V='copilote-gta6-v9';
 const F=['./','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','fonts/anton-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-700-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('copilote-gta6-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
